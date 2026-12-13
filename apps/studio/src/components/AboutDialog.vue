@@ -79,8 +79,14 @@ async function openLink(target: "github" | "author" | "luotianyi") {
           </template>
           <dt>{{ tr("许可", "License") }}</dt>
           <dd>
-            {{ }} · MIT
+            MIT
             <div>
+              {{
+                tr(
+                  "第三方组件与沿用资源声明见 THIRD_PARTY_NOTICES.md",
+                  "See THIRD_PARTY_NOTICES.md for third-party and legacy notices",
+                )
+              }}
             </div>
           </dd>
         </dl>
