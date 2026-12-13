@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <title>LumaFlow · 流光 — 开源荧光棒灯光编排器与 CLI</title>
+  <meta name="description" content="LumaFlow（流光），名字取自洛天依 2025《流光协奏》的《流光 / Light me up》。参数化灯光编排、AI-Native Ready 的开源荧光棒编辑器与命令行工具。">
+  <meta property="og:title" content="LumaFlow · 流光 — 把整场灯海写进节拍里">
+  <meta property="og:description" content="开源荧光棒参数化灯光编排器与命令行工具。在浏览器中实时试播 2025《流光协奏》官方回放《流光 / Light me up》灯光编排。">
+  <meta property="og:image" content="https://ltyridium.github.io/LumaFlow/light-me-up-stage.webp">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="main.css">
+  <script defer src="cues.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <img src="icon.png" alt="" width="36" height="36">
+        <span class="brand-name">Luma<span>Flow</span></span>
+        <span class="brand-tag">v2 alpha</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#showcase">现场试播</a>
+        <a href="#apps">界面预览</a>
+        <a href="#features">核心能力</a>
+        <a class="nav-doc" href="https://github.com/ltyridium/LumaFlow#快速上手">使用说明</a>
+        <a class="nav-github" href="https://github.com/ltyridium/LumaFlow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.52 11.52 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="origin-pill">
+            <img src="butterfly.svg" alt="" width="22" height="17">
+            <span>得名自 2025《流光协奏》· <strong>《流光 / Light me up》</strong></span>
+            <span class="swatch-dot" aria-hidden="true"></span>
+          </div>
+
+          <h1>Luma<span>Flow</span></h1>
+          <p class="lead">把整场演出的灯海，写进音乐的节拍里。</p>
+          <p class="subcopy">
+            参数化灯光编排、AI-Native Ready 的开源荧光棒编辑器与命令行工具。<br>
+            以节拍、曲线与可复用片段替代逐帧填表，并原生支持 CLI 与 AI Agent 协同编排、批量修改与自动校验。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/ltyridium/LumaFlow/releases">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+              <span>下载 V2 Alpha</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/ltyridium/LumaFlow#快速上手">
+              <span>快速上手</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#showcase">
+              <span>试播《流光》灯效</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="deck" id="showcase" aria-label="《流光 / Light me up》交互式现场灯光试播器" hidden>
+          <div class="deck-bar">
+            <div class="deck-meta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <div class="deck-title-group">
+                <strong class="deck-title">流光 · Light me up</strong>
+                <span class="deck-sub">洛天依 2025《流光协奏》官方回放 · 全场灯控</span>
+              </div>
+            </div>
+            <div class="deck-telemetry">
+              <output class="clock" aria-live="off">01:11.88</output>
+              <span class="clock-concert" aria-live="off">回放 111:15</span>
+            </div>
+          </div>
+
+          <div class="stage-viewport">
+            <img class="stage-photo" src="light-me-up-stage.webp" width="1920" height="1080" alt="洛天依 2025《流光协奏》官方回放《流光 / Light me up》现场舞台与荧光棒灯海">
+            <div class="crowd-tint" aria-hidden="true"></div>
+            <div class="crowd-dimmer" aria-hidden="true"></div>
+            <canvas class="stage-fx" aria-hidden="true"></canvas>
+
+            <div class="cue-pill" role="status" aria-live="off">
+              <span class="cue-dot" aria-hidden="true"></span>
+              <span class="cue-hex">#FF66FF</span>
+              <span class="cue-sep" aria-hidden="true">·</span>
+              <span class="cue-mode">FN 3 · 快闪</span>
+              <span class="cue-sep cue-clip-sep" aria-hidden="true">·</span>
+              <span class="cue-clip">流光 · 快闪 · FN3 · 渐变</span>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <button class="play-btn" type="button" aria-label="播放灯效">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="icon-play" d="M8 5.2 19.5 12 8 18.8Z"/>
+                <path class="icon-pause" d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/>
+              </svg>
+            </button>
+
+            <div class="sections" role="group" aria-label="跳转到歌曲段落"></div>
+
+            <div class="deck-hint">
+              <span class="hint-key">Space</span> 播放
+              <span class="hint-sep">·</span>
+              纯灯光渲染，可配合
+              <a href="https://www.bilibili.com/video/BV1B4n4zGEuv" target="_blank" rel="noopener">B 站官方回放 ↗</a>
+              同步观看
+            </div>
+          </div>
+
+          <div class="timeline-wrap">
+            <div class="track-labels" aria-hidden="true">
+              <span class="track-label-main">灯色</span>
+              <span class="track-label-strobe">闪烁</span>
+            </div>
+            <div class="timeline-track">
+              <div class="ruler" aria-hidden="true"></div>
+              <div class="ribbon-stage">
+                <canvas class="ribbon" aria-hidden="true"></canvas>
+                <div class="playhead" aria-hidden="true"></div>
+                <input class="scrubber" type="range" step="10" aria-label="拖动《流光》灯光时间轴">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <noscript>
+          <div class="noscript-card">
+            启用 JavaScript 即可在浏览器里试播 2025《流光协奏》的《流光 / Light me up》实时灯效，也可以直接在 LumaFlow Studio 中打开 <code>examples/2025-liuguang-official-replay.luma</code>。
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="wrap section apps-section" id="apps">
+      <div class="section-head">
+        <div>
+          <span class="kicker">LUMAFLOW STUDIO</span>
+          <h2>Studio · 灯光编排工作站</h2>
+          <p class="section-desc">
+            基于 Rust、Tauri 与 Vue 的桌面端时间轴编辑器。以下画面来自 2025《流光协奏》官方回放工程中的《流光 / Light me up》副歌段落。
+          </p>
+        </div>
+      </div>
+
+      <figure class="app-panel" id="panel-studio">
+        <div class="window-frame">
+          <div class="window-chrome">
+            <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+            <span class="window-title">LumaFlow Studio — 流光协奏-官方回放</span>
+            <a class="window-zoom" href="studio.png" target="_blank" rel="noopener">查看原图 ↗</a>
+          </div>
+          <a class="shot-link" href="studio.png" target="_blank" rel="noopener" aria-label="打开 LumaFlow Studio 全分辨率截图">
+            <img loading="lazy" src="studio.png" width="1920" height="1080" alt="LumaFlow Studio 正在编辑 2025《流光协奏》官方回放《流光 / Light me up》，中央显示参考视频，下方为实时色条、波形与多轨时间轴">
+          </a>
+        </div>
+        <figcaption class="panel-notes">
+          <span><strong>视频同步校拍</strong>中央视频窗直连参考画面，对照舞台与波形对齐每一处灯光变化</span>
+          <span><strong>多轨分层编排</strong>定色、渐变、循环与硬件闪烁分轨组织，选中片段即可调整参数</span>
+          <span><strong>实时参数求值</strong>修改拍速、配色或亮度曲线立即生效，无需预烘焙整场数据</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section features-section" id="features">
+      <div class="section-head">
+        <div>
+          <span class="kicker">PARAMETRIC &amp; AI-NATIVE</span>
+          <h2>核心特性</h2>
+          <p class="section-desc">
+            从 1.x 的帧表编辑器演进到 V2，核心围绕两点展开：以参数化编排提升创作效率，并从底层提供 AI-Native 的工程格式与 CLI 能力。
+          </p>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-wide accent-cyan">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 12h2m3-6v12m4-15v18m4-14v10m4-7v4m2-2h1"/></svg>
+          </div>
+          <h3>参数化灯光编排</h3>
+          <p>
+            以常亮、呼吸、交替、追逐、硬件闪烁与亮度曲线描述灯光变化，替代逐行编辑毫秒帧表。歌曲段落绑定 BPM 与小节，改速时自动重排；串场与倒计时锁定媒体时间，互不干扰。
+          </p>
+          <a class="card-link" href="https://github.com/ltyridium/LumaFlow/blob/main/apps/studio/ANALYSIS.md">了解校拍与音乐结构分析 ↗</a>
+        </article>
+
+        <article class="bento-card accent-violet">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 0v18m8-13.5L12 12 4 7.5"/></svg>
+          </div>
+          <h3>统一 Rust 引擎，桌面与命令行求值一致</h3>
+          <p>
+            Studio 实时预览、硬件协议编码与 CLI 脚本共用同一套 <code>lumaflow-core</code> 求值器。网页交互演示的灯光序列同样由该引擎直接采样生成。
+          </p>
+          <a class="card-link" href="https://github.com/ltyridium/LumaFlow/tree/main/crates/lumaflow-core">查看 Rust 核心源码 ↗</a>
+        </article>
+
+        <article class="bento-card accent-amber">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3"/></svg>
+          </div>
+          <h3>平滑兼容 1.x 旧工程</h3>
+          <p>
+            支持直接导入旧版 10CH CSV 作为 Legacy 底轨，仅在新轨道上叠加需要调整的段落；也可随时重新导出 CSV 以兼容既有发射流程。
+          </p>
+          <a class="card-link" href="https://github.com/ltyridium/LumaFlow#从旧版迁移">1.x 迁移指南 ↗</a>
+        </article>
+
+        <article class="bento-card bento-wide accent-sky">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></svg>
+          </div>
+          <h3>和 AI 一起编排灯光</h3>
+          <p>
+            把 <code>lumaflow.exe</code> 的路径交给 DSH 等本机助手，就能创建和批量编辑工程，无需安装 Skill。想边看边改，在 Studio 选择「开启并复制给 AI」，把指令和需求发给助手。灯效直接更新到时间轴，可整批撤销。
+          </p>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/ltyridium/LumaFlow/blob/main/skills/lumaflow/README.md">用 DSH 试一次协作 ↗</a>
+            <a class="card-link" href="https://github.com/ltyridium/LumaFlow#命令行与工程格式">命令行与工程格式 ↗</a>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide accent-pink">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 8.5a8.5 8.5 0 0 1 12 0M8.8 11.3a4.5 4.5 0 0 1 6.4 0M12 15v5m-3 0h6"/><circle cx="12" cy="14" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>面向实机硬件的色阶与协议</h3>
+          <p>
+            同一工程支持 433MHz、2.4G DMX 与 BLE 协议编码及桌面端串口 / UDP 输出。预览阶段即可模拟设备色阶量化效果，并支持声画同步延迟补偿。
+          </p>
+          <a class="card-link" href="https://github.com/ltyridium/LumaFlow#应用与平台能力">平台与协议支持说明 ↗</a>
+        </article>
+
+        <article class="bento-card accent-teal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm5 7 2 2 4-4"/></svg>
+          </div>
+          <h3><code>.luma</code> 工程与 <code>.lumashow</code> 导出</h3>
+          <p>
+            编辑阶段使用纯 JSON 的 <code>.luma</code> 工程，便于版本控制与审查；支持导出自校验的 <code>.lumashow</code> 演出包，轻量包会自动校验原媒体文件完整性。
+          </p>
+          <a class="card-link" href="https://github.com/ltyridium/LumaFlow/blob/main/examples/2025-liuguang-official-replay.luma">查看真实 .luma 工程 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section start-section" id="start">
+      <div class="start-card">
+        <div class="start-copy">
+          <span class="kicker">TRY IT YOURSELF</span>
+          <h2>在本地打开《流光协奏》。</h2>
+          <p>
+            仓库随附 2025《流光协奏》整场灯光工程（仅含灯光编排数据，不含版权音视频），无需硬件发射器即可在 Studio 与 CLI 中打开预览；关联本地 B 站官方回放视频后可同步观看音画效果。
+          </p>
+          <div class="start-actions">
+            <a class="btn btn-primary" href="https://github.com/ltyridium/LumaFlow/releases">前往 Releases 下载</a>
+            <a class="btn btn-secondary start-example-link" href="https://github.com/ltyridium/LumaFlow/blob/main/examples/2025-liuguang-official-replay.luma">查看《流光协奏》工程 ↗</a>
+          </div>
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-head">
+            <span>PowerShell · 命令行验证（源码可使用 cargo run -p lumaflow-cli --）</span>
+            <button type="button" class="copy-btn" data-copy-target="cli-snippet">复制</button>
+          </div>
+          <pre id="cli-snippet"><code>lumaflow validate examples/2025-liuguang-official-replay.luma --json
+lumaflow eval examples/2025-liuguang-official-replay.luma --time-ms 6675279</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <span>© 2026 Ltyridium &amp; LumaFlow contributors</span>
+        <span class="footer-note">爱好者独立维护 · 名字取自《流光 / Light me up》</span>
+      </div>
+      <a class="fan-egg" href="https://space.bilibili.com/36081646" target="_blank" rel="noopener">
+        <img src="butterfly.svg" width="22" height="17" alt="">
+        <span>关注洛天依谢谢喵 qwq)</span>
+      </a>
+      <nav class="footer-nav" aria-label="页脚链接">
+        <a href="https://space.bilibili.com/38596041" target="_blank" rel="noopener">作者 B 站</a>
+        <a href="https://github.com/ltyridium/LumaFlow/blob/main/LICENSE">MIT</a>
+        <a href="https://github.com/ltyridium/LumaFlow/blob/main/THIRD_PARTY_NOTICES.md">资源许可</a>
+        <a href="https://github.com/ltyridium/LumaFlow/issues">反馈</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,82 +1,19 @@
-# Changelog
+# 更新记录
 
-## 1.9.0 - 2026-09-08
+## 2.0.0-alpha.1 · 预览版
 
-### Timeline display
+基于 Rust 核心引擎与 Tauri Studio 重写的新一代 LumaFlow 首个公开预览版。
 
-- Added persistent CH0-CH9 visibility selection shared by the edit and source timelines, with CH0 as the default.
-- Replaced repeated channel menu toggles with a compact multi-select dialog, including Select All and CH0 Only shortcuts.
-- Rendered sparse channel selections as compact contiguous rows and limited aggregation work to visible channels.
-- Reduced MARK and IDX to compact auxiliary tracks while preserving consistent proportions for any visible channel count.
-- Fixed aggregated tail rendering so the last visible color extends to the next real keyframe.
+- **多歌曲与双时间基准编排**：同一场节目支持多首歌、独立拍速与段落标记；音乐片段跟随 BPM / 拍位自动伸缩，串场片段按媒体毫秒精准卡点；支持分组、预设颜色、亮度包络与硬件闪烁（`FN 1–3`）。
+- **波形、频谱与音乐结构分析**：按需加载低通波形、分块频谱与段落标记，内置基础曲式分析，并支持调用可选本地模型（All-In-One）或导入外部结构 JSON。
+- **Studio 离线版**随附 FFmpeg、FFprobe、Python 及单模型和三模型识别环境。普通版可在「文件 → 配置 All-In-One…」按需部署或导入本机已有的环境。两种版本均提供 Windows x64 安装包和便携包。
+- **工程与演出包**：Studio 保存可读的 `.luma` 参数化工程，支持导出完整或轻量 `.lumashow` 演出包，并内置串口 / UDP 实时输出与声画延迟补偿。
+- **CLI 与 [AI 协作](skills/lumaflow/README.md)**　`lumaflow guide` 和 `guide --schema` 内置操作说明和参数参考。DSH 等本机助手可直接编辑文件，也可从 Studio 一次复制协作指令，连续修改当前时间轴。可信脚本可单独启用「脚本控制」。Windows 安装包与便携包均随附 CLI、协作指南和可选 Skill。
+- **真实演出示例与在线交互展示**：随仓库附带脱敏后的 2025《流光协奏》官方回放全场灯控工程（纯灯光数据，不含官方音视频），同步上线零构建、可离线运行的《流光 / Light me up》交互式项目主页。
+- **1.x 迁移与分发**：支持将 1.x 的 10CH CSV 导入为 Legacy 底轨并叠加新效果，同时支持重采样导出回 10CH CSV；GitHub Actions 自动校验并构建 Windows x64 安装版与便携包（注册 `.luma` 文件关联）。
 
-### Markers and compatibility
+已有 1.x 用户升级前请先查看 [从旧版迁移](README.md#从旧版迁移)。软件版本、工程格式（`.luma` v2）与演出包格式（`.lumashow` v1）各自独立演进。
 
-- Normalized marker data as text even when CSV type inference reports an integer column, allowing values such as `66CCFF`.
-- Treated legacy `0`, `0.0`, `null`, `None`, and `NaN` marker placeholders as empty instead of rendering labels.
-- Routed marker updates through the correct undoable update command and shared safe marker writes across add, edit, and undo paths.
-- Preserved the legacy `num_channels` render-worker call while supporting explicit sparse visible-channel mappings.
-- Added regression coverage for channel selection, compact track layout, marker data types, placeholder filtering, and render boundaries.
+## 1.x
 
-### Reference media
-
-- Expanded reference imports from video-only files to common video and audio formats, including MP3, WAV, FLAC, M4A, AAC, OGG, and Opus.
-- Kept playback, seeking, timeline synchronization, audio analysis, and workspace restoration available for audio-only references.
-- Hid video-only controls for audio references and exited fullscreen when replacing a video with audio.
-- Cancelled stale media-load timers and video-refresh callbacks when switching reference files.
-- Delivered audio analysis results, progress, and failures to both workspaces when they share the same reference file, while ignoring callbacks for replaced files.
-- Routed VLC time and error callbacks through Qt signals to avoid touching widgets and timers from VLC worker threads.
-- Preserved independent audio channel modes for workspaces sharing a reference, including synchronous cached results and late results from a previous mode.
-
-### Release verification
-
-- Included both `*_test.py` and `test_*.py` in the full regression command and stopped ignoring tests under `tests/`.
-- Passed all 155 automated tests, including legacy positional render calls, Qt-thread callback routing, and reference-media routing and switching regressions.
-- Verified real MP3 and MP4 decoding and Mel spectrogram generation with FFmpeg.
-- Checked real VLC loading, seeking, playback, and fullscreen media switching with the Qt `minimal` backend and dummy outputs; native desktop and portable-package acceptance remain separate checks.
-
-### Repository maintenance
-
-- Added Windows CI for Python 3.10 and 3.12 with read-only permissions and commit-pinned GitHub Actions.
-- Added editor and line-ending settings, build dependencies, contribution and security guides, and issue/PR templates.
-- Refreshed the README with project badges, navigation, and an actual editor screenshot; clarified GPLv3 code licensing separately from reference sample restrictions.
-
-## 1.8.0 - 2026-07-11
-
-### Device output
-
-- Added BLE transmitter discovery, connection, authentication, and STREAM output.
-- Improved serial connection lifecycle so authentication is sent on each connection and reconnect no longer blocks the UI.
-- Split UDP host and fixed port input, validated IPv4 targets, and added configurable STREAM repeats from 1 to 4.
-- Added lightweight UDP AUTH/STREAM repetition while relying on transmitter-side duplicate filtering to avoid duplicate 433MHz frames.
-- Added output-only global brightness modulation without modifying timeline data or function values.
-- Included `bleak` and WinRT modules in the Windows portable package.
-
-### Timeline editing
-
-- Added undoable region commands for setting all channel functions, scaling RGB brightness, and setting RGB color.
-- Added `Ctrl+1` through `Ctrl+4` function shortcuts and `Ctrl+Up` / `Ctrl+Down` brightness shortcuts.
-- Added shared, theme-aware textures and icons for solid, 1Hz, 2Hz, and 4Hz function modes.
-- Preserved blink activity and transitions in aggregated timeline rendering.
-- Fixed initial color-picker HSV alignment so brightness changes retain the current frame hue.
-
-### Workspace and media
-
-- Added restoration of the last edit/source sequence and reference videos.
-- Clarified edit workspace, material workspace, and file-menu terminology.
-- Fixed video playback after reaching the end and restored the final frame and seeking behavior.
-- Fixed black video output after hiding and reopening a preview dock.
-- Prevented completed audio analysis from changing the current timeline viewport.
-- Limited automatic fit to new/opened light sequences and the first successful video load.
-
-### UI, packaging, and tests
-
-- Completed light-theme styling for color dialogs, video controls, and related widgets.
-- Added version and platform tags to portable executable and archive filenames.
-- Added a mandatory PyInstaller archive check for the embedded Python DLL and PYZ before packaging.
-- Added regression coverage for device transports, protocol output, region edits, function visuals, themes, workspace restoration, video playback, and viewport fit behavior.
-
-## 1.7.0 - 2026-07-09
-
-- Added initial BLE and UDP transmitter output support.
-- Added UDP reliability controls and transmitter connection documentation.
+[1.x 历史更新记录](https://github.com/ltyridium/LumaFlow/blob/9f1b931bb0066a60317f912ddef3e381544d9507/CHANGELOG.md) · [历史发行包](https://github.com/ltyridium/LumaFlow/releases)

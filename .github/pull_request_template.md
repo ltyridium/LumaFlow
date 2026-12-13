@@ -1,9 +1,7 @@
-## Summary
+## 变更与原因
 
-## Validation
-- [ ] Full regression suite passes (`*test*.py`)
-- [ ] Added or updated focused tests
-- [ ] Updated documentation and both translations where applicable
-- [ ] Included a screenshot for UI changes
+## 验证
 
-## Compatibility and remaining risks
+- [ ] 说明运行过的测试、平台和未验证范围
+- [ ] 涉及界面时附上公开示例截图
+- [ ] 检查工程兼容性、文档与新增资源许可

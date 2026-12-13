@@ -1,0 +1,37 @@
+[workspace]
+
+# Keep project symbols for desktop debugging, without linking the debug
+# information of the entire Tauri dependency tree on every edit.
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev.package.lumaflow-runtime]
+opt-level = 2
+debug = 2
+
+# Studio's embedded debug build also runs the full show evaluator on each tick.
+[profile.dev.package.lumaflow-core]
+opt-level = 2
+debug = 2
+
+[package]
+name = "lumaflow-studio"
+version = "2.0.0-alpha.1"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "lumaflow_studio_lib"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lumaflow-core = { path = "../../../crates/lumaflow-core" }
+lumaflow-runtime = { path = "../../../crates/lumaflow-runtime" }
+notify = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serialport = "4"
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"

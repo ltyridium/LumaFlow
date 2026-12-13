@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Studio · Windows 桌面调试 (Rust)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/apps/studio/src-tauri/target/desktop/debug/lumaflow-studio.exe",
+      "cwd": "${workspaceFolder}/apps/studio",
+      "preLaunchTask": "Studio: build desktop",
+      "environment": [
+        {
+          "name": "RUST_BACKTRACE",
+          "value": "1"
+        }
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Studio · Vue 热更新",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "cmd.exe /d /c Studio.cmd dev",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Studio · 附加到运行中的桌面进程 (Rust)",
+      "type": "cppvsdbg",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    }
+  ]
+}

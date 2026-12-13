@@ -1,14 +1,10 @@
 * text=auto
-*.py text eol=lf
-*.spec text eol=lf
-*.md text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-*.json text eol=lf
-*.qss text eol=lf
-*.bat text eol=crlf
+*.rs text eol=lf
+*.sh text eol=lf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
-*.png binary
-*.jpg binary
+*.luma text eol=lf
 *.ico binary
+*.png binary
+*.webp binary
+*.jpg binary

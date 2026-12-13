@@ -1,20 +1,17 @@
 ---
-name: Bug report
-about: Report a reproducible problem
-title: ''
-labels: ''
-assignees: ''
+name: 问题反馈
+about: 报告可以复现的编辑、回放或输出问题
 ---
 
-## Environment
-LumaFlow version / Windows version / Python or portable package / VLC and FFmpeg versions:
+## 运行环境
 
-## Steps to reproduce
-1.
-2.
+- 应用、版本、操作系统
+- 使用安装包、便携包或源码
 
-## Expected and actual behavior
+## 最小复现
 
-## Evidence
-Add relevant screenshots, logs, or a minimal sample you have permission to share.
-Remove credentials and personal paths. For security issues, see SECURITY.md.
+请优先使用 demo_multisong.luma，注明步骤、时间码、分区和涉及的输出格式。
+
+## 期望与实际结果
+
+如附日志或截图，请先移除个人路径、设备标识、会话目录及授权信息。安全问题请参照 SECURITY.md 私下报告。

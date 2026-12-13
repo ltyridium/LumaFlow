@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/lumaflow-core",
+    "crates/lumaflow-cli",
+    "crates/lumaflow-runtime",
+]
+exclude = [
+    "apps/studio/src-tauri",
+]
+resolver = "2"
+
+[workspace.package]
+version = "2.0.0-alpha.1"
+edition = "2021"
+license = "MIT"

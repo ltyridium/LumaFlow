@@ -1,0 +1,15 @@
+[package]
+name = "lumaflow-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lumaflow"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+lumaflow-core = { path = "../lumaflow-core" }
+lumaflow-runtime = { path = "../lumaflow-runtime" }
+serde_json = "1"

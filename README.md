@@ -1,595 +1,194 @@
 <p align="center">
-  <img src="resources/icons/icon.png" width="88" height="88" alt="LumaFlow icon">
+  <img src="site/icon.png" width="84" height="84" alt="LumaFlow">
 </p>
 
 <h1 align="center">LumaFlow</h1>
 
-<p align="center">LED 灯光序列编排工具，让颜色、节拍与时间轴同步。</p>
-<p align="center">A desktop timeline editor for LED light sequences.</p>
-
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.9.0-16803c" alt="Version 1.9.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue" alt="Code license: GPLv3"></a>
-  <img src="https://img.shields.io/badge/platform-Windows-0078D4" alt="Windows">
-  <a href="https://github.com/ltyridium/LumaFlow/actions/workflows/ci.yml"><img src="https://github.com/ltyridium/LumaFlow/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <strong>参数化、AI-Native 的开源荧光棒灯光编排器</strong><br>
+  <sub>Parametric, AI-native lightstick choreography — compose on a musical timeline, output live.</sub>
 </p>
 
 <p align="center">
-  <a href="#安装指南">安装</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="CONTRIBUTING.md">参与贡献</a> ·
+  <a href="https://github.com/ltyridium/LumaFlow/releases"><img src="https://img.shields.io/badge/V2-Alpha-66CCFF?style=flat-square" alt="V2 Alpha"></a>
+  <a href="https://github.com/ltyridium/LumaFlow/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ltyridium/LumaFlow/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="#从源码运行"><img src="https://img.shields.io/badge/Windows-x64-2f80ed?style=flat-square" alt="Windows x64"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-34c789?style=flat-square" alt="MIT License"></a>
+  <a href="https://ltyridium.github.io/LumaFlow/"><img src="https://img.shields.io/badge/demo-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-a855f7?style=flat-square" alt="在线演示"></a>
+</p>
+
+<p align="center">
+  <a href="https://ltyridium.github.io/LumaFlow/">在线演示</a> ·
+  <a href="https://github.com/ltyridium/LumaFlow/releases">下载</a> ·
+  <a href="#快速上手">快速上手</a> ·
+  <a href="skills/lumaflow/README.md">用 DSH 协作</a> ·
+  <a href="#从旧版迁移">1.x 迁移</a> ·
+  <a href="#从源码运行">从源码运行</a> ·
+  <a href="CHANGELOG.md">更新记录</a> ·
   <a href="https://github.com/ltyridium/LumaFlow/issues">问题反馈</a>
 </p>
 
-![LumaFlow 编辑器界面：通道时间轴、参考音频与设备输出面板](docs/images/editor-overview.png)
-
-双工作区编排、可选通道显示、参考音视频同步，以及串口 / BLE / UDP 设备输出。上图使用程序生成的演示灯光数据，设备未连接。
-
-当前源码版本为 **1.9.0**。便携包请查看 [GitHub Releases](https://github.com/ltyridium/LumaFlow/releases)，源码更新与二进制包发布相互独立。
-
----
-
-## 目录
-
-- [项目概述](#项目概述)
-- [功能特性](#功能特性)
-- [系统要求](#系统要求)
-- [安装指南](#安装指南)
-- [快速开始](#快速开始)
-- [用户界面](#用户界面)
-- [快捷键参考](#快捷键参考)
-- [数据格式](#数据格式)
-- [光效生成](#光效生成)
-- [音频可视化](#音频可视化)
-- [设备输出](#设备输出)
-- [版本说明](#版本说明)
-- [开发与验证](#开发与验证)
-- [许可与样本数据](#许可与样本数据)
-- [架构设计](#架构设计)
+<p align="center">
+  <img src="site/studio.png" width="100%" alt="LumaFlow Studio 编辑 2025《流光协奏》官方回放工程中的《流光 / Light me up》">
+  <sub>LumaFlow Studio 编辑 2025《流光协奏》官方回放工程，画面对应《流光 / Light me up》副歌段落</sub>
+</p>
 
 ---
 
-## 项目概述
-
-LumaFlow 是一款专为 LED 灯光效果设计的时间轴编辑器。它支持：
-
-- **10通道数据编辑**：每个通道具有独立的 RGB 颜色（4位，0-15）和功能模式；当前设备仅 CH0 有效，时间轴默认只显示 CH0
-- **参考媒体同步**：支持视频及 MP3、WAV、FLAC、M4A 等音频文件与灯光时间轴同步
-- **音频波形显示**：可视化音频频谱，辅助灯光节拍同步
-- **双工作区系统**：素材工作区（只读参考）+ 编辑工作区（灯光序列编排）
-- **完整的撤销/重做系统**：所有编辑操作均可撤销
-- **CSV 数据格式**：易于导入导出的开放格式
-- **发射器输出**：支持 USB 串口、BLE 和局域网 UDP
-
----
-
-## 功能特性
-
-### 核心编辑功能
-- 剪切、复制、粘贴、删除帧数据
-- 插入黑屏帧、彩色帧
-- 添加和编辑时间标记
-- 区域偏移（时间平移）
-- 选区批量设置颜色、亮度和灯光功能
-- 生成呼吸效果和彩虹流光效果
-
-### 时间轴功能
-- 高性能渲染，支持海量帧数据
-- 智能数据聚合（缩小视图时自动降采样）
-- 帧吸附功能（自动对齐到最近关键帧）
-- 区域选择和编辑
-- 标记系统（可双击编辑）
-- 常亮、1Hz、2Hz、4Hz 使用不同纹理显示，缩放聚合后仍保留闪烁特征
-
-### 参考媒体与音频
-- 双参考媒体播放器（素材参考 + 编辑参考）
-- VLC 播放器集成
-- 支持常见视频格式以及 MP3、WAV、FLAC、M4A、AAC、OGG、Opus 等音频格式
-- 音频频谱可视化（Mel 频谱图）
-- 参考媒体与时间轴同步播放
-- 视频播放结束后保留最终画面，并支持继续播放或拖动跳转
-- 音频解析完成后保持当前时间轴视图，不打断编辑位置
-
-### 界面特性
-- 可停靠面板系统（参考 Adobe Premiere Pro 布局）
-- 深色/浅色主题切换
-- 窗口状态保存与恢复
-- 可恢复上次关闭时打开的灯光序列和参考媒体
-- 数据表格查看器
-
----
-
-## 系统要求
-
-### 必需组件
-- Python 3.10+
-- VLC Media Player（系统安装）
-- FFmpeg（启动检查必需，用于参考媒体音频提取；须加入 PATH）
-- Windows 10/11 64 位（Windows 便携包）
-
-### Python 依赖
-```
-PySide6>=6.5.0
-pandas>=2.0.0
-numpy>=1.24.0
-pyserial>=3.5
-bleak>=0.22.0
-python-vlc>=3.0.0
-pyqtgraph==0.13.7
-numba>=0.57.0
-librosa>=0.10.0
-soundfile>=0.12.0
-matplotlib>=3.7.0
-requests>=2.28.0
-Pillow>=9.5.0
-psutil>=7.0.0
-```
-
----
-
-## 安装指南
-
-### 1. 安装 VLC Media Player
-从 [VLC 官网](https://www.videolan.org/vlc/) 下载并安装 VLC。
-
-### 2. 安装 FFmpeg
-安装 FFmpeg 并将其 `bin` 目录加入 PATH。重新打开终端后，确认 `ffmpeg -version` 可执行。
-
-### 3. 安装 Python 依赖
-```bash
-cd LumaFlow
-python -m pip install -r requirements.txt
-```
-
-### 4. 运行应用程序
-```bash
-python main.py
-```
-
----
-
-## 快速开始
-
-### 创建新项目
-1. 点击 **文件 → 在编辑工作区中新建灯光序列...** 或按 `Ctrl+N`
-2. 输入项目时长（秒）
-3. 开始编辑
-
-### 打开现有项目
-1. 点击 **文件 → 打开灯光序列到编辑工作区...** 或按 `Ctrl+O`
-2. 选择 CSV 文件
-
-### 导入参考素材
-1. 点击 **文件 → 打开灯光序列到素材工作区...** 加载只读参考 CSV
-2. 点击 **打开参考媒体到素材工作区...** 或 **打开参考媒体到编辑工作区...**，选择视频或音频文件
-
-### 基本编辑流程
-1. 在时间轴上点击定位播放头
-2. 拖动创建选区
-3. 使用快捷键或菜单执行编辑操作
-4. `Ctrl+S` 保存
-
----
-
-## 用户界面
-
-### 主窗口布局
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  菜单栏  │  文件  编辑  视图  时间轴  音频                       │
-├─────────────────────────────────────────────────────────────────┤
-│  工具栏  │ 新建 打开 保存 │ 撤销 重做 │ 剪切 复制 粘贴 │ ...   │
-├──────────────────┬──────────────────────────────────────────────┤
-│                  │                                              │
-│  素材参考媒体    │                   素材工作区                   │
-│                  │                                              │
-├──────────────────┼──────────────────────────────────────────────┤
-│                  │                                              │
-│  编辑参考媒体    │                   编辑工作区                   │
-│                  │                                              │
-├──────────────────┴──────────────────────────────────────────────┤
-│                        数据表格视图                              │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### 时间轴视图
-
-- **CH0-CH9**：10个 LED 通道，显示颜色块；默认仅显示 CH0
-- **MARK**：标记通道，显示时间标记
-- **IDX**：索引通道，显示播放头和选区指示器
-
-可在 **视图 → 显示通道...** 打开紧凑的多选窗口，一次勾选多个通道，也可使用“全选”或“仅 CH0”。通道选择会同时作用于素材和编辑时间轴，并在下次启动时恢复；至少保留一个可见通道。隐藏操作不会修改 CSV 数据或设备输出。
-
-当前设备仅 CH0 有效；CH1-CH9 保留用于数据查看和编辑，显示这些通道不代表设备支持输出。
-
-- **红色竖线**：播放头位置
-- **蓝色区域**：选中区域
-
-### 可停靠面板
-- **素材工作区**：只读灯光素材时间轴（默认隐藏）
-- **素材参考媒体**：素材工作区对应的媒体播放器（默认隐藏）
-- **编辑参考媒体**：编辑工作区对应的媒体播放器
-- **数据表**：选区数据表格视图
-
-通过 **视图** 菜单可以显示/隐藏各个面板。
-
----
-
-## 快捷键参考
-
-> 说明：以下为当前代码实现（`ui/main_window.py`、`ui/timeline_widget.py`、`ui/video_player_widget.py`）的实际行为。  
-> 未特别标注时，默认作用于**编辑时间轴（Edit Timeline）**。  
-> **源时间轴（Source Timeline）**主要支持导航/缩放、`Ctrl+C` 复制、`J` 跳转鼠标位置、空格播放控制（经主窗口转发）。
-
-### 文件操作
-| 快捷键 | 功能 |
-|--------|------|
-| `Ctrl+N` | 在编辑工作区中新建灯光序列 |
-| `Ctrl+O` | 打开灯光序列到编辑工作区 |
-| `Ctrl+S` | 保存编辑工作区灯光序列 |
-| `Ctrl+Shift+S` | 编辑工作区灯光序列另存为 |
-| `Ctrl+Q` | 退出程序（Qt 标准 Quit） |
-
-### 编辑操作
-| 快捷键 | 功能 |
-|--------|------|
-| `Ctrl+Z` | 撤销 |
-| `Ctrl+Y` / `Ctrl+Shift+Z` | 重做 |
-| `Ctrl+X` | 剪切选区 |
-| `Ctrl+C` | 复制选区 |
-| `Ctrl+V` | 粘贴到播放头位置 |
-| `Delete` | 删除选区 |
-| `Ctrl+A` | 全选 |
-| `Ctrl+Shift+D` | 取消选择 |
-
-> 注：`Ctrl+X` / `Ctrl+V` / `Delete` / `Ctrl+A` / `Ctrl+Shift+D` 仅编辑时间轴可用；源时间轴不支持这些编辑操作。
-
-### 时间轴导航
-| 快捷键 | 功能 |
-|--------|------|
-| `←` / `→` | 移动播放头 ±10ms |
-| `Shift+←` / `Shift+→` | 移动播放头 ±100ms |
-| `Alt+←` / `Alt+→` | 跳转到上/下一个标记 |
-| `Home` | 跳转到时间轴起点 |
-| `End` | 跳转到时间轴终点 |
-| `Page Up` / `Page Down` | 移动半个视图宽度 |
-| `J` | 跳转到鼠标位置 |
-
-### 视图缩放
-| 快捷键 | 功能 |
-|--------|------|
-| `+` / `=` | 放大 |
-| `-` | 缩小 |
-| `F` | 适应当前选区 |
-| `\` | 适应全部数据到视图 |
-| `滚轮` | 水平滚动 |
-| `Shift+滚轮` | 水平滚动（快速） |
-| `Ctrl+滚轮` | 以鼠标位置为中心缩放 |
-| `Alt+滚轮` | 音频轨道垂直缩放 |
-
-> 注：`\` 当前仅编辑时间轴可用；`F` 通过主窗口动作触发，按鼠标所在时间轴进行适配。
-
-### 插入操作
-| 快捷键 | 功能 |
-|--------|------|
-| `B` | 插入黑屏帧 |
-| `W` | 插入白色帧 |
-| `R` | 插入红色帧 |
-| `G` | 插入绿色帧 |
-| `I` | 插入自定义颜色帧（弹出对话框） |
-| `M` | 添加标记（弹出对话框） |
-| `E` | 编辑当前帧（±50ms 内最近的帧） |
-
-> 注：以上插入/编辑快捷键当前按实现主要用于编辑时间轴。
-
-### 选区批量编辑
-| 快捷键 | 功能 |
-|--------|------|
-| `Ctrl+1` | 将选区内全部灯光帧设为常亮 |
-| `Ctrl+2` | 将选区内全部灯光帧设为 1Hz 慢闪 |
-| `Ctrl+3` | 将选区内全部灯光帧设为 2Hz 快闪 |
-| `Ctrl+4` | 将选区内全部灯光帧设为 4Hz 爆闪 |
-| `Ctrl+Up` | 选区亮度提高 10% |
-| `Ctrl+Down` | 选区亮度降低 10% |
-
-“时间轴”菜单和编辑工作区右键菜单还提供“设置选区颜色”和自定义亮度比例。批量操作保留时间戳、标记和未修改字段，并作为一次操作撤销或重做。
-
-### 区域偏移
-| 快捷键 | 功能 |
-|--------|------|
-| `Shift+M` | 指定偏移量对话框 |
-| `Ctrl+[` | 选区左移 100ms |
-| `Ctrl+]` | 选区右移 100ms |
-
-> 注：区域偏移仅编辑时间轴可用。
-
-### 播放控制
-| 快捷键 | 功能 |
-|--------|------|
-| `空格` | 播放/暂停当前焦点时间轴对应的参考媒体 |
-| `F11` | 视频窗口全屏切换（视频预览控件聚焦时） |
-| `Esc` | 退出视频全屏 |
-
-### 鼠标操作
-| 操作 | 功能 |
-|------|------|
-| 左键点击 | 定位播放头 |
-| 左键拖动 | 创建选区 |
-| Shift+左键 | 扩展选区 |
-| Ctrl+左键拖动（选区内） | 偏移选区数据 |
-| 中键拖动 | 平移视图 |
-| 右键点击 | 上下文菜单 |
-| 双击标记 | 编辑标记名称 |
-| 媒体区域单击 | 播放/暂停参考媒体 |
-| 视频区域双击 | 全屏切换（纯音频不适用） |
-
----
-
-## 数据格式
-
-### CSV 文件结构
-
-LumaFlow 使用 CSV 格式存储灯光序列数据：
-
-| 列名 | 类型 | 描述 |
-|------|------|------|
-| `frame_time_ms` | float | 帧时间戳（毫秒） |
-| `frame_id` | int | 顺序帧编号 |
-| `frame_type` | string | 帧类型（blackout, color, breathing, rainbow 等） |
-| `marker` | string | 可选的时间标记名称 |
-| `ch{N}_function` | int | 通道 N 的功能码（0-3） |
-| `ch{N}_red` | int | 通道 N 的红色值（0-15） |
-| `ch{N}_green` | int | 通道 N 的绿色值（0-15） |
-| `ch{N}_blue` | int | 通道 N 的蓝色值（0-15） |
-
-其中 `N` 为通道编号 0-9。
-
-### 功能码说明
-| 功能码 | 描述 |
-|--------|------|
-| 0 | 常亮（静态颜色） |
-| 1 | 1Hz 频闪 |
-| 2 | 2Hz 频闪 |
-| 3 | 4Hz 频闪 |
-
-### 颜色值
-- 取值范围：0-15（4位）
-- 实际 RGB 值：乘以 17 得到 0-255 范围
-- 例如：`r=15, g=8, b=0` → RGB(255, 136, 0)
-
----
-
-## 光效生成
-
-### 呼吸效果（Breathing Effect）
-
-通过 **时间轴 → 生成 → 生成呼吸效果** 打开对话框。
-
-参数：
-- **Duration (ms)**：效果总时长
-- **Interval (ms)**：帧间隔（默认 100ms）
-- **Color**：基础颜色
-- **Min Brightness**：最小亮度（0.0-1.0）
-- **Max Brightness**：最大亮度（0.0-1.0）
-
-呼吸效果使用正弦波调制亮度，产生渐变效果。
-
-### 彩虹流光效果（Rainbow Effect）
-
-通过 **时间轴 → 生成 → 生成彩虹效果** 打开对话框。
-
-参数：
-- **Duration (ms)**：效果总时长
-- **Interval (ms)**：帧间隔（默认 100ms）
-- **Speed**：颜色变化速度
-
-彩虹效果在 HSV 色彩空间中循环变换，10个通道呈现相位偏移的彩虹效果。
-
----
-
-## 音频可视化
-
-### 概述
-
-LumaFlow 可以直接读取音频文件，或从视频中提取音频并显示 Mel 频谱图，帮助您将灯光效果与音乐节拍同步。
-
-### 启用音频可视化
-
-1. 导入视频或音频参考媒体
-2. 音频将自动读取或从视频中提取并处理
-3. 频谱图显示在时间轴下方
-
-纯音频文件会隐藏视频画面和全屏按钮，保留播放、暂停、定位、音量及时间轴同步。素材和编辑工作区可以同时使用同一媒体文件。具体格式能否解码取决于本机 VLC 和 FFmpeg，不包含受 DRM 保护的媒体。
-
-### 音频设置
-
-通过 **音频 → 音频可视化设置...** 打开设置对话框。
-
-可配置项：
-- **声道模式**：单声道、立体声、左声道、右声道
-- **频率范围**：最低/最高频率（Hz）
-- **色彩映射**：频谱显示的配色方案
-- **显示高度**：音频轨道的高度
-
-### 技术参数
-
-- **采样率**：44100 Hz
-- **FFT 窗口**：2048 samples
-- **跳跃长度**：1024 samples
-- **Mel 频带数**：128
-- **默认频率范围**：20-8000 Hz
-
----
-
-## 设备输出
-
-通过 **视图 → 设备输出** 打开发射器控制面板。支持以下传输方式：
-
-| 方式 | 适用场景 | 说明 |
-|------|----------|------|
-| Serial | 固定控制台、调试 | USB 直连，优先推荐 |
-| BLE | 近距离无线控制 | 扫描并选择名称以 `LumaFlow` 开头的设备；源码环境需要 `bleak` |
-| UDP | 同一局域网远距离布置 | IP 单独输入，端口固定为 `32712` |
-
-- 点击“连接”后会发送授权数据；断开重连会重新认证。
-- UDP STREAM 可设置 `1-4` 次轻量重复发送，提高偶发丢包环境下的可靠性。下位机负责过滤重复 STREAM，避免重复发送 433MHz 空口帧。
-- “全局亮度调制”只在输出阶段缩放 RGB，不修改灯光序列文件，也不改变 function。
-- BLE 扫描失败时，先确认当前环境已安装 `bleak`，再检查 Windows 蓝牙、设备占用和距离。
-- BLE、UDP 和串口只负责编辑器到发射器的控制链路；发射器到荧光棒仍使用 433MHz，需要单独完成天线覆盖测试。
-
----
-
-## 版本说明
-
-### 1.9.0
-
-- 参考素材导入扩展为常见视频与音频媒体，支持 MP3、WAV、FLAC、M4A、AAC、OGG、Opus 等格式。
-- 时间轴默认聚焦 CH0，并支持通过独立多选窗口同时显示任意 CH0-CH9 通道。
-- 压缩 MARK 和 IDX 辅助轨道，将更多垂直空间用于颜色通道。
-- 修复纯数字 marker 列无法写入文本标记的问题，并过滤旧文件中的 `0`、`null` 等空标记占位值。
-- 修复聚合渲染尾帧未延伸至下一真实关键帧的问题。
-- 修复同一参考媒体用于两个工作区时频谱仅更新一侧的问题，以及全屏视频切换为音频后残留全屏窗口和旧定时回调的问题。
-
-### 1.8.0
-
-- 增强 BLE、UDP 和串口连接稳定性，完善认证、断开重连和 UDP 重复发送。
-- 增加输出全局亮度调制。
-- 增加选区批量设置 function、亮度和颜色，并支持撤销/重做。
-- 增强闪烁纹理、浅色主题和聚合视图辨识度。
-- 增加上次工作区恢复，修复视频结束后无法继续播放、预览重开黑屏和音频分析改变视图等问题。
-- 便携包文件名统一包含版本和平台，并打包 BLE 运行依赖。
-
-完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。
-
----
-
-## 开发与验证
-
-在项目根目录运行完整测试（PowerShell）：
+**LumaFlow（流光）** 得名于洛天依 2025《流光协奏》演唱会曲目《流光 / Light me up》。
+
+LumaFlow V2 基于 **Rust + Tauri + Vue** 重写，由 1.x 的逐帧毫秒表格演进为**参数化灯光编排**与 **AI-Native Ready** 的桌面与命令行工作流：音乐段落以效果片段、预设配色与亮度曲线按节拍组织，串场与视频切点按媒体时间定位；原生 CLI 与 Agent Skill 支持脚本和 AI Agent 参与结构分析、批量修改与帧态校验，创作完成后可直接通过串口 / UDP 输出或打包导出 `.lumashow`。
+
+> [!NOTE]
+> **V2 当前处于 Alpha 预览阶段。** [Releases](https://github.com/ltyridium/LumaFlow/releases) 同时保留 1.x 与 V2 版本（V2 请认准 `v2` 标签；若暂未提供构建附件，可[从源码运行](#从源码运行)）。已有 1.x 的 10CH CSV 工程请保留原件，支持直接[导入并迁移至 V2](#从旧版迁移)。
+
+## 在线演示与示例工程
+
+<p align="center">
+  <a href="https://ltyridium.github.io/LumaFlow/">
+    <img src="site/light-me-up-stage.webp" width="100%" alt="在线交互演示：2025《流光协奏》· 流光 / Light me up">
+  </a>
+  <sub>点击进入 <a href="https://ltyridium.github.io/LumaFlow/">在线交互演示</a>（本地打开 <code>site/index.html</code> 亦可离线运行）— 灯海色彩与硬件闪烁节奏由 <a href="crates/lumaflow-core/examples/homepage.rs">Rust 核心</a> 计算生成，可在浏览器中直接试播《流光 / Light me up》</sub>
+</p>
+
+仓库 `examples/` 目录内置两份示例工程，无需硬件发射器即可在 Studio 中直接打开：
+
+| 示例工程 | 内容 | 使用方式 |
+| --- | --- | --- |
+| **[`2025-liuguang-official-replay.luma`](examples/2025-liuguang-official-replay.luma)** | 2025《流光协奏》官方回放完整整场灯光与曲目段落 | 选择「流光」，点击「Light me up · Drop」即可直达副歌高潮；导入本地 [B 站官方回放](https://www.bilibili.com/video/BV1B4n4zGEuv/) 可同步观看画面 |
+| **[`demo_multisong.luma`](examples/demo_multisong.luma)** | 包含两首歌曲与串场段落的最小示例（兼作测试基准） | 调整第一首歌的 BPM，可直观对比按拍片段与媒体时间片段的行为差异 |
+
+<sub>仓库仅包含纯灯光编排数据，不分发版权音视频；如需对照画面预览，请在本地关联自有媒体文件。</sub>
+
+## 核心特性
+
+- **参数化灯光编排**：以可复用的效果片段、预设色板、亮度包络与音频能量调制（AM / FM）描述灯光，替代手写毫秒帧表。音乐段落绑定歌曲 BPM 与拍位，变速后自动对齐；MC 串场与固定切点按媒体毫秒定位。长视频支持按需加载波形、频谱与音乐结构分析（详见 [音频分析说明](apps/studio/ANALYSIS.md)）。
+- **[AI 协作](skills/lumaflow/README.md)**　让 DSH 等本机助手用一个 `lumaflow.exe` 新建、编辑和校验 `.luma` 文件，或直接修改 Studio 中的时间轴。CLI 内置操作说明和补丁格式，无需另装 Skill。
+- **面向实机硬件的色彩与协议预览**：在预览阶段模拟 433、2.4G 与 BLE 的色阶量化及硬件闪烁行为，提前核对实际呈现效果，并支持本机校色与发包延迟补偿。
+- **工程与演出包交付**：创作期维护易读、便于版本管理的 `.luma` 工程，同时支持导出 `.lumashow` 演出包（完整包内置关联媒体，轻量包仅记录媒体指纹并在播放端校验 SHA-256）。
+- **兼容 1.x 旧工程**：支持将 1.x 的 10 通道 CSV 导入为 Legacy 底轨继续播放，在上层轨道叠加新的参数化片段，并可在需要兼容旧设备时重新导出 10CH CSV。
+
+## 应用与平台能力
+
+Studio 与 CLI 共享同一套 Rust 核心引擎（[`lumaflow-core`](crates/lumaflow-core) 与 [`lumaflow-runtime`](crates/lumaflow-runtime)）：
+
+| 工具 | 主要功能 | 入口 |
+| --- | --- | --- |
+| **[Studio](apps/studio/README.md)** | 音视频校拍与结构分析、舞台布灯、参数化多轨编排与亮度曲线、硬件色阶预览、实时串口 / UDP 输出与打包导出 | Windows 安装版或便携包中的 `lumaflow-studio.exe` |
+| **[CLI](#命令行与工程格式)** | 工程校验、原子批处理、单帧求值与协议编码、AI 协作及可信脚本控制 | Studio 安装版或便携包中的 `lumaflow.exe` |
+
+> **当前发布范围**：本次 Alpha 预览提供 **Windows x64** 的 Studio 安装版与便携包（均含普通版与离线分析版）以及 `lumaflow` CLI；外接输出已支持 **UDP** 与 **桌面串口**。独立现场控台应用仍在开发中，暂未包含在本次预览发布中。
+
+## 快速上手
+
+### Windows x64 下载选择
+
+第一次使用或准备去没有网络的现场，推荐 **Studio 完整离线安装版**。在 [Releases](https://github.com/ltyridium/LumaFlow/releases) 找到对应版本，按文件名后缀选择。
+
+| 文件名后缀 | 包含内容与使用方法 |
+| --- | --- |
+| `Studio-…-windows-x64-offline-setup.exe` | 完整安装版，含 WebView2 离线安装程序、CLI、FFmpeg、FFprobe、Python 3.12、推理依赖及单模型、三模型识别所需的权重。安装后可直接离线分析 |
+| `Studio-…-windows-x64-offline.zip` | 完整便携版，适合已安装 WebView2 的电脑。完整解压到较短的本地路径，运行 `lumaflow-studio.exe`，保留同级 `offline` 目录 |
+| `Studio-…-windows-x64-setup.exe` | 普通安装版，适合编辑与预览。缺少 WebView2 时安装程序需要联网 |
+| `Studio-…-windows-x64.zip` | 普通便携版，含 CLI，需要本机已有 WebView2 |
+| `SHA256SUMS.txt` | 四个文件的 SHA-256 校验值 |
+
+普通版的音频分析需要将 FFmpeg 和 FFprobe 加入 PATH。只需估计 BPM、首拍和段落时，基础分析就够用。想进一步识别主歌、副歌，可打开「文件 → 配置 All-In-One…」，选择「一键下载并部署」或「导入已有环境…」。[查看环境要求和导入步骤](apps/studio/ANALYSIS.md#本机-harmonix-曲式识别)。工程和演出包仅保存已应用的分析结果，不带模型环境。
+
+### 试用示例工程
+
+1. **启动 Studio**：在 [Releases](https://github.com/ltyridium/LumaFlow/releases) 下载带有 `v2` 标签的 Windows 附件并运行 `lumaflow-studio.exe`，或按下方[从源码运行](#从源码运行)。
+2. **打开《流光协奏》示例**：选择「文件 → 打开工程」，载入 [`examples/2025-liuguang-official-replay.luma`](examples/2025-liuguang-official-replay.luma)。在曲目列表切换至 **`流光`** 后按空格即可预览灯效；本地存有官方回放（`BV1B4n4zGEuv`）时，通过「文件 → 导入音视频」关联原片即可同步画面观看。
+3. **体验双时间基准**：打开默认示例 [`examples/demo_multisong.luma`](examples/demo_multisong.luma)，按 `Ctrl+Shift+S` 另存副本后修改第一首歌的 BPM。按拍编排的副歌会随新拍速自动缩放，按媒体毫秒定位的串场暖光则保持原位置不变（`Ctrl+Z` 撤销）。
+
+<details>
+<summary>查看常用快捷键与基本流程</summary>
+
+- **编排自定义媒体**　新建工程 →「文件 → 导入音视频」→「文件 → 分析音乐结构」试听并应用歌曲与首拍（[音频分析说明](apps/studio/ANALYSIS.md)）→「视图 → 布局模式」配置灯具与分组 → 拖入效果片段，双击打开调制器，或用 `Alt` 双击色带添加亮度关键帧 →「视图 → 预览格式」核对硬件量化 →「硬件 → 输出设置」配置串口 / UDP 输出，或通过「文件 → 导出演出包」生成 `.lumashow`。
+
+| 操作 | 快捷键 |
+| --- | --- |
+| 播放 / 暂停、逐帧微调、跳剪辑点 | `Space`、`←` / `→`、`↑` / `↓` |
+| 选择、切分、删除片段 | `V`、`C`、`Delete` |
+| 多选、复制、粘贴、克隆 | `Ctrl` / `Shift` 点选，`Ctrl+C` / `V` / `D` |
+| 缩放时间轴、适配全场 | `Ctrl + 滚轮`、`F`（或拖动底部导航条） |
+| 入点、出点、清除工作区 | `I`、`O`、`Ctrl+Shift+X` |
+| 导入媒体、另存、设置 | `Ctrl+I`、`Ctrl+Shift+S`、`Ctrl+,` |
+
+</details>
+
+### 用 DSH 协作
+
+已装 DSH（DeepSeek Harness）或其他可执行本机命令的助手，**无需先装 Skill**。Windows 安装包和便携包均附带 `lumaflow.exe`，助手可以自行读取内置说明并连续执行任务。
+
+- **只处理文件**　把 CLI 的实际路径和需求发给 DSH 即可，无需打开 Studio。例如「用 `C:\LumaFlow\lumaflow.exe`，先运行 `guide`，再在当前目录新建一份 16 秒的浅蓝色呼吸灯工程，校验结果并告诉我文件名。」
+- **边看边改**　在 Studio 打开工程，选择「文件 → AI 协作与脚本 → 开启并复制给 AI」。粘贴到 DSH 对话里，可直接附上「把第一个片段改成浅蓝色呼吸灯，保留原时长」。暂停播放且断开硬件输出时，修改直接出现在时间轴上。继续在同一对话里调整，可整批撤销，满意后自行保存。
+
+[跟着示例改一次副歌，了解权限、可选 Skill 和排错方法](skills/lumaflow/README.md)
+
+## 从旧版迁移
+
+已有 LumaFlow 1.x 的 10 通道 CSV 工程时，建议先保留原表与媒体备份，再按以下步骤迁移：
+
+1. 新建工程，选择「文件 → 导入 Legacy 10CH 轨道」（或使用 CLI `lumaflow import-csv`），将旧表原样导入为底轨（导入过程不会自动推断原曲 BPM）。
+2. 新建普通灯光轨叠加需要改写或升级的段落。上层片段覆盖某通道时会自动清除该路原有的功能码；静音新增轨道即可对照原版效果。
+3. 保存为 `.luma`。如需兼容旧版发射流程，可通过「文件 → 导出 10CH CSV」重新采样导出并核对通道映射。
+
+## 命令行与工程格式
+
+`.luma` 采用结构可读的参数化 JSON，配套的 `lumaflow` CLI 面向脚本自动化与 AI Agent 协作。无需启动桌面端，安装 Rust 后即可在终端完成工程校验、灯态求值与轻量包导出：
 
 ```powershell
-$env:QT_QPA_PLATFORM = "offscreen"
-python -m unittest discover -s tests -p "*test*.py"
-Remove-Item Env:QT_QPA_PLATFORM
+cargo run --locked -p lumaflow-cli -- validate examples/2025-liuguang-official-replay.luma --json
+cargo run --locked -p lumaflow-cli -- eval examples/2025-liuguang-official-replay.luma --time-ms 6675279
+cargo run --locked -p lumaflow-cli -- export-show examples/2025-liuguang-official-replay.luma target/liuguang-replay.lumashow --mode lite --format rf433
 ```
 
-测试同时包含 `*_test.py` 和 `test_*.py` 两种命名，不能仅使用其中一种模式。v1.9.0 在 2026-09-08 通过全部 155 项测试，并使用真实 MP3/MP4 验证 FFmpeg 解码和 Mel 频谱计算。VLC 加载、定位、播放及全屏媒体切换另在 Qt `minimal` 后端下完成静音检查；`offscreen` 用于单元测试和截图，不作为原生播放器验收环境。
+第二条命令输出《流光》副歌高潮时刻的全场灯态：品红 `#FF66FF` 与三档硬件快闪（`FN 3`）。
 
-上述检查不代替灯光设备实机联调或 Windows 便携包验收；源码版本更新不代表已上传新的安装包。
+在发布包目录运行 `.\lumaflow.exe guide` 可查看 [操作说明](skills/lumaflow/SKILL.md)，加 `--schema` 可查看 [参数参考](skills/lumaflow/references/cli-and-schema.md)。这两条命令无需开启 Studio。
 
-GitHub Actions 在 Windows 上运行 Python 3.10 / 3.12 测试，徽章显示实际执行状态。开发环境、贡献流程和打包步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
+<details>
+<summary>查看 .luma / .lumashow 结构与 CLI 子命令速查</summary>
 
----
+- **`.luma`（v2 参数化 JSON）**：包含 `songs`（首拍、拍号、变速节点、段落标记）、`fixtures`、`groups`、`presets` 与 `tracks`（普通片段支持 `music` 拍位或 `media` 毫秒，支持 `dimmer_envelope`、音频能量调制与 `locked` 锁定；`track.legacy` 保存原始 10CH 帧）。数据结构定义见 [`crates/lumaflow-core/src/model.rs`](crates/lumaflow-core/src/model.rs)。
+- **`.lumashow`（v1 ZIP）**：包含 `manifest.json` 与 `project.luma`；`full` 模式打包关联媒体，`lite` 模式在播放端选择原文件并自动校验 SHA-256。
+- **CLI 子命令**（源码运行可将 `lumaflow` 替换为 `cargo run -p lumaflow-cli --`）：
+  - `catalog --json`（查询内置参数化效果与字段）、`init` / `inspect --json` / `read`
+  - `analyze`（提取曲式与节拍候选，支持 `--allin1` / `--import`）、`energy`（提取音频低频能量用于 AM / FM 调制）
+  - `apply show.luma changes.json --dry-run`（支持从标准输入 `-` 读取 `set` / `put` / `remove` / `stretch` 原子批处理，校验通过后写入）、`add-clip` / `update-clip` / `remove-clip`、`lock-clip`（加锁或解锁指定片段）
+  - `validate --json` / `eval --json` / `encode`（`dmx128`、`dmx240`、`tlv-d8`、`rf433`、`ble-state`）
+  - `import-csv` / `export-csv --dry-run` / `export-show`
+- **连接运行中的 Studio**　从「文件 → AI 协作与脚本」复制本次会话的命令。`studio --session "<目录>" status` 返回 `mode`、工程名、播放和硬件输出状态。AI 协作支持 `read`、`analysis`、`apply <补丁> --dry-run` 和 `apply <补丁>`。需要由脚本保存或控制播放时选择「脚本控制」，切换工程后该权限仍有效。也可用环境变量 `LUMAFLOW_STUDIO` 指定目录。
 
-## 架构设计
+</details>
 
-### 整体架构
+## 从源码运行
 
-LumaFlow 采用 MVC 风格的架构：
+Windows x64 环境需要 **Rust stable MSVC**、Visual Studio C++ 生成工具与 Windows SDK、**Node.js LTS** 以及 **WebView2**；使用音视频分析需额外将 FFmpeg / FFprobe 加入 PATH。
 
+在仓库根目录双击 [Studio.cmd](Studio.cmd)，或在 PowerShell 中运行：
+
+```powershell
+.\Studio.cmd run     # 安装前端依赖、构建并启动 Studio
+.\Studio.cmd dev     # 启动热更新开发模式
+.\Studio.cmd test    # 运行前端、Rust 工作区与桌面会话测试
 ```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│    main.py  │────▶│  app_logic  │────▶│   managers  │
-│   (入口)    │     │  (控制器)   │     │  (业务逻辑) │
-└─────────────┘     └──────┬──────┘     └─────────────┘
-                           │
-                    ┌──────▼──────┐
-                    │  MainWindow │
-                    │    (UI)     │
-                    └─────────────┘
-```
 
-### 核心模块
+正式打包使用 PowerShell 7.4 及以上版本。安装前端依赖后，执行 `./scripts/package-windows.ps1 -StudioOnly -WithOffline` 可生成两种安装版和两种便携版。省略 `-WithOffline` 只生成普通版。[构建说明](apps/studio/README.md#正式打包)。
 
-#### `app_logic.py` - 应用控制器
-- 连接 UI 和业务逻辑
-- 处理所有用户操作
-- 协调各个 Manager
+更多开发说明：[Studio 开发说明](apps/studio/README.md) · [音频分析与本地模型](apps/studio/ANALYSIS.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)。
 
-#### `core/data_manager.py` - 数据管理器
-- CSV 文件加载和保存
-- 时间轴数据操作（粘贴、删除、分段）
-- 数据完整性验证
+## 作者与许可
 
-#### `core/undo_manager.py` - 撤销管理器
-- 命令模式实现
-- 支持剪切、粘贴、删除、偏移、插帧、标记、帧编辑，以及选区 function、亮度和颜色批量操作
+<img align="left" width="56" height="56" src="site/icon.png" alt="LumaFlow 图标">
 
-#### `core/effects.py` - 光效生成器
-- 呼吸效果生成
-- 彩虹效果生成
-- 使用 Numba JIT 加速
+**[Ltyridium](https://github.com/ltyridium)** · [作者 B 站](https://space.bilibili.com/38596041) · [洛天依官方空间](https://space.bilibili.com/36081646) · [2025《流光协奏》官方回放](https://www.bilibili.com/video/BV1B4n4zGEuv/)
 
-#### `core/audio_manager.py` - 音频管理器
-- 音频提取（通过 FFmpeg）
-- Mel 频谱图计算（通过 librosa）
-- 瓦片缓存系统
+V2 新编写的代码采用 **[MIT](LICENSE)** 许可；第三方依赖与展示素材说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-#### `core/clipboard_manager.py` - 剪贴板管理器
-- 存储复制/剪切的帧数据
-- 跟踪数据来源（source/edit）
+<br clear="left">
 
-### UI 模块
-
-#### `ui/main_window.py` - 主窗口
-- 菜单栏和工具栏
-- Dock 布局管理
-- 信号连接
-
-#### `ui/timeline_widget.py` - 时间轴组件
-- 基于 PyQtGraph 的高性能渲染
-- 自定义图形项（FastScatterItem, MarkerItem 等）
-- 后台渲染线程
-
-#### `ui/timeline_tools.py` - 时间轴工具
-- 工具状态机模式
-- SelectionTool：选择和编辑
-- HandTool：平移视图
-
-#### `ui/dialogs.py` - 对话框
-- EffectDialog：光效参数配置
-- ColorPickerDialog：颜色选择器
-
-#### `ui/video_player_widget.py` - 参考媒体播放器
-- VLC 播放器封装
-- 播放控制
-- 时间同步
-
-#### `ui/audio_track_widget.py` - 音频轨道
-- 频谱图显示
-- 与时间轴同步缩放
-
-### 性能优化
-
-- **后台渲染**：时间轴渲染在独立线程执行
-- **数据聚合**：缩小视图时自动降采样，保持帧率
-- **瓦片缓存**：音频频谱图分块缓存
-- **Numba JIT**：光效生成使用 JIT 编译加速
-- **批量操作**：数据操作使用向量化 Pandas 操作
-
----
-
-## 主题
-
-LumaFlow 支持深色和浅色两种主题：
-
-- **深色主题**：通过 **视图 → Dark Theme** 启用
-- **浅色主题**：通过 **视图 → Light Theme** 启用
-
-主题文件位于 `resources/styles/` 目录。
-
-
-
-## 问题反馈
-
-通过 [GitHub Issues](https://github.com/ltyridium/LumaFlow/issues) 提交问题，并附上版本、复现步骤和必要截图。请不要上传私人媒体、访问凭据或无权分发的样本。
-
-## 许可与样本数据
-
-**应用代码**采用 [GNU GPLv3](LICENSE) 许可；代码的使用、修改和分发以该许可证为准，不附加“禁止商用”限制。
-
-**参考样本**（`resources/CSVfile/` 下的 CSV 文件）仅用于技术研究、学习和数据渲染验证，不在应用代码的 GPLv3 许可范围内，也不代表任何实际商业演出的完整技术方案。样本数据不得用于商业用途，其中涉及的原创编排设计归原权利人所有；如权利人认为使用不当，请联系维护者移除。
-
-Code is licensed under GPLv3. Reference CSV samples are provided for non-commercial research and testing only and are not covered by the code license.
+<p align="center">
+  <sub>关注洛天依谢谢喵 qwq)</sub>
+</p>

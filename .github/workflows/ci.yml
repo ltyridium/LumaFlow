@@ -1,44 +1,55 @@
-name: Tests
+name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
   group: tests-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
 
 jobs:
-  test:
-    name: Windows / Python ${{ matrix.python-version }}
-    runs-on: windows-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.10', '3.12']
-    env:
-      QT_QPA_PLATFORM: offscreen
-      PYTHONUTF8: '1'
+  studio:
+    name: Rust, CLI and Studio
+    runs-on: windows-2025
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - name: Check package versions and release tag
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./scripts/check-version.ps1 -Tag $env:GITHUB_REF_NAME
+          } else {
+            ./scripts/check-version.ps1
+          }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - name: Install native media dependencies
-        run: choco install vlc ffmpeg --yes --no-progress
-      - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
-      - name: Validate dependency compatibility
-        run: python -m pip check
-      - name: Run all regression tests
-        run: python -m unittest discover -s tests -p '*test*.py'
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - name: Test and build the frontend
+        working-directory: apps/studio
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm.cmd ci
+          npm.cmd test
+          npm.cmd run build
+      - name: Test the workspace and the real CLI to Studio round trip
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo test --workspace --locked
+          cargo build -p lumaflow-cli --locked
+          $env:LUMAFLOW_TEST_CLI = (Resolve-Path target/debug/lumaflow.exe).Path
+          cargo test --manifest-path apps/studio/src-tauri/Cargo.toml --lib --locked

@@ -1,0 +1,13 @@
+[package]
+name = "lumaflow-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+csv = "1.4"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+crc32fast = "1"

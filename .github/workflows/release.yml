@@ -1,0 +1,77 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.event_name == 'workflow_dispatch' || github.event.created
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: checks
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm.cmd ci
+        working-directory: apps/studio
+      - name: Build Windows x64 installers and archives
+        id: build
+        run: |
+          $version = ./scripts/check-version.ps1
+          ./scripts/package-windows.ps1 -WithOffline
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: target/distribution/${{ steps.build.outputs.version }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64
+          path: assets
+      - name: Verify assets and create a draft for review
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check SHA256SUMS.txt
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          options=(--draft --verify-tag --generate-notes --title "LumaFlow $tag")
+          if [[ "$version" == *-* ]]; then options+=(--prerelease); fi
+          gh release create "$tag" "${options[@]}" \
+            --notes "Windows x64 · 首次使用推荐 Studio offline-setup.exe，含 WebView2 离线安装程序、FFmpeg、FFprobe、Python 和曲式识别模型。已有 WebView2 可完整解压 offline.zip。普通版不含识别环境，需另装 FFmpeg 和 FFprobe。未签名。" \
+            "LumaFlow-Studio-$version-windows-x64-offline-setup.exe" \
+            "LumaFlow-Studio-$version-windows-x64-offline.zip" \
+            "LumaFlow-Studio-$version-windows-x64-setup.exe" \
+            "LumaFlow-Studio-$version-windows-x64.zip" SHA256SUMS.txt
