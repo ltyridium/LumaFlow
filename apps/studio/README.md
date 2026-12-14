@@ -1,8 +1,37 @@
 # LumaFlow Studio
 
-Windows 桌面编辑器采用 Tauri v2、Vue 3、TypeScript 与 Vite。工程由 Rust Runtime 常驻持有，界面通过 Tauri 控制播放、预览与发包。环境准备见 [根目录 README](../../README.md)。
+桌面编辑器采用 Tauri v2、Vue 3、TypeScript 与 Vite。工程由 Rust Runtime 常驻持有，界面通过 Tauri 控制播放、预览与发包。环境准备见 [根目录 README](../../README.md)。
 
-## 运行与调试
+## Linux 构建
+
+Linux 下使用仓库根目录的 `Studio.sh`（对标 Windows 的 `Studio.cmd`），附带的 `scripts/check-env.sh` 做只读环境自检。两者都会在环境变量 `PATH` 未配置时，自动从 `~/.cargo/bin` 等常见目录回退查找工具链，不会改动系统设置。
+
+```bash
+./scripts/check-env.sh          # 自检；--json 输出结构化结果
+./Studio.sh build               # 构建 CLI 与桌面调试版
+./Studio.sh run                 # 构建并启动桌面应用
+./Studio.sh dev                 # Tauri + Vite 热更新
+./Studio.sh test                # 前端 + Rust 工作区 + 桌面会话测试
+```
+
+前置条件：Rust stable、Node.js LTS/npm，以及 Tauri v2 的 WebKitGTK 系统库。Debian/Ubuntu 与 Fedora 的一键安装命令由自检脚本末尾给出；核心 CLI 只需要 Rust，不依赖这些桌面库。
+
+- **音频分析**：`analyze` 依赖 PATH 中的 `ffmpeg` / `ffprobe`；本地 All-In-One 曲式识别的可移植环境在 Linux 使用 `env/bin/python`，通过 `LUMAFLOW_ALLIN1_HOME` 指定。
+- **硬件输出**：UDP 在 Linux 可用；串口已补全支持，需要 `libudev`（serialport 依赖）与 `dialout` 用户组权限，加入组后需重新登录。Console/FRB 通道在 Linux 同样可用。
+- **未覆盖**：Windows 安装/离线包脚本（`scripts/*.ps1`）与 CI/release 工作流目前仍仅面向 Windows；Linux 提供本地构建脚本，暂不产出发行安装包。
+
+### 安装与卸载
+
+构建完成后可交互式安装：`./Studio.sh install`（等价于 `scripts/install.sh`）。脚本会依次询问：
+
+1. **安装位置** — 提供 `~/.local/bin`（推荐，用户级）、`/usr/local/bin`、`~/.local/opt/lumaflow/bin`、`/opt/lumaflow/bin` 四个常见位置，或手动输入绝对路径（数据/图标目录可单独指定）。
+2. **桌面菜单** — 是否创建 `.desktop` 项（用户级放 `~/.local/share/applications`，系统级放 `/usr/share/applications`）。
+3. **桌面快捷方式** — 是否在桌面放置启动图标（读取 `xdg-user-dir DESKTOP`）。
+4. **环境变量** — 若安装目录不在 PATH，是否写入当前用户 shell 配置（bash/zsh/fish，写入前备份为 `.lumaflow.bak`）。
+
+修改前会打印完整安装计划并要求最终确认；只有选定目录不可写时才询问是否使用 sudo，绝不静默提权。安装会记录清单到 `~/.local/share/lumaflow/install-manifest`，可用 `./Studio.sh uninstall` 按清单逐项回滚（`--all` 跳过确认），并清理空目录。
+
+## Windows 运行与调试
 
 日常使用可直接双击 `apps/studio/src-tauri/target/desktop/debug/lumaflow-studio.exe`，不会弹出命令行窗口。构建和调试使用 `Studio.cmd`，以下命令均在仓库根目录执行。
 
