@@ -37,14 +37,20 @@ COMMON_DIRS=(
   /opt/homebrew/bin
   /usr/local/opt/ffmpeg/bin
 )
+# 版本管理器目录：尊重环境变量，未设置时回退到默认位置。
+VM_DIRS=(
+  "${NVM_DIR:-${HOME:-}/.nvm}/versions/node"
+  "${FNM_DIR:-${HOME:-}/.local/share/fnm}/node-versions"
+)
+
 resolve_cmd() { # cmd -> 绝对路径回填 REPLY
   local cmd="$1" d base
   if have_cmd "$cmd"; then REPLY="$(command -v "$cmd")"; return 0; fi
-  for d in "${COMMON_DIRS[@]}"; do
+  for d in "${COMMON_DIRS[@]}" "${VM_DIRS[@]}"; do
     if [ -x "$d/$cmd" ]; then REPLY="$d/$cmd"; return 0; fi
   done
-  # 版本管理器: nvm / fnm 安装的 node
-  for base in "${HOME:-}/.nvm/versions/node" "${HOME:-}/.local/share/fnm/node-versions"; do
+  # 版本管理器: nvm / fnm 安装的 node（支持自定义 NVM_DIR/FNM_DIR）
+  for base in "${VM_DIRS[@]}"; do
     [ -d "$base" ] || continue
     for d in "$base"/*/bin; do
       if [ -x "$d/$cmd" ]; then REPLY="$d/$cmd"; return 0; fi

@@ -53,3 +53,64 @@ jobs:
           cargo build -p lumaflow-cli --locked
           $env:LUMAFLOW_TEST_CLI = (Resolve-Path target/debug/lumaflow.exe).Path
           cargo test --manifest-path apps/studio/src-tauri/Cargo.toml --lib --locked
+
+  linux:
+    name: Linux build and console serial
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Tauri system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libudev-dev build-essential curl wget file \
+            libxdo-dev libssl-dev
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - name: Verify Rust toolchain
+        # ubuntu-24.04 runner 预装 Rust；cargo 位于 ~/.cargo/bin。
+        run: cargo --version
+      - name: Test runtime with console serial support
+        run: cargo test --locked -p lumaflow-runtime --features console
+      - name: Test the workspace
+        run: cargo test --workspace --locked
+      - name: Install frontend dependencies
+        working-directory: apps/studio
+        run: npm ci
+      - name: Build from a shell without nvm/fnm on PATH
+        # 只保留系统 PATH（无 node/cargo）。把 setup-node 的 node 软链到自定义
+        # NVM_DIR，模拟"未 source nvm.sh 但 NVM_DIR 已导出"：node 由 NVM_DIR
+        # 回退找到，cargo 由 ~/.cargo/bin 回退找到，回退目录经 export PATH 传递
+        # 给所有子进程（npm / tauri / build-local.mjs）。
+        run: |
+          NODE_BIN="$(dirname "$(command -v node)")"
+          FAKE_NVM="$RUNNER_TEMP/lumaflow-nvm"
+          mkdir -p "$FAKE_NVM/versions/node/ci/bin"
+          for tool in node npm npx; do
+            ln -sf "$NODE_BIN/$tool" "$FAKE_NVM/versions/node/ci/bin/$tool"
+          done
+          env -i \
+            HOME="$HOME" \
+            CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" \
+            RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}" \
+            NVM_DIR="$FAKE_NVM" \
+            PATH="/usr/bin:/bin" \
+            SHELL=/bin/bash \
+            ./Studio.sh build
+      - name: Test the frontend
+        working-directory: apps/studio
+        run: npm test
+      - name: Build CLI
+        run: cargo build -p lumaflow-cli --locked
+      - name: Build Studio
+        run: cargo build --manifest-path apps/studio/src-tauri/Cargo.toml --locked --features tauri/custom-protocol

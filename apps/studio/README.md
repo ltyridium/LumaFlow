@@ -20,17 +20,6 @@ Linux 下使用仓库根目录的 `Studio.sh`（对标 Windows 的 `Studio.cmd`�
 - **硬件输出**：UDP 在 Linux 可用；串口已补全支持，需要 `libudev`（serialport 依赖）与 `dialout` 用户组权限，加入组后需重新登录。Console/FRB 通道在 Linux 同样可用。
 - **未覆盖**：Windows 安装/离线包脚本（`scripts/*.ps1`）与 CI/release 工作流目前仍仅面向 Windows；Linux 提供本地构建脚本，暂不产出发行安装包。
 
-### 安装与卸载
-
-构建完成后可交互式安装：`./Studio.sh install`（等价于 `scripts/install.sh`）。脚本会依次询问：
-
-1. **安装位置** — 提供 `~/.local/bin`（推荐，用户级）、`/usr/local/bin`、`~/.local/opt/lumaflow/bin`、`/opt/lumaflow/bin` 四个常见位置，或手动输入绝对路径（数据/图标目录可单独指定）。
-2. **桌面菜单** — 是否创建 `.desktop` 项（用户级放 `~/.local/share/applications`，系统级放 `/usr/share/applications`）。
-3. **桌面快捷方式** — 是否在桌面放置启动图标（读取 `xdg-user-dir DESKTOP`）。
-4. **环境变量** — 若安装目录不在 PATH，是否写入当前用户 shell 配置（bash/zsh/fish，写入前备份为 `.lumaflow.bak`）。
-
-修改前会打印完整安装计划并要求最终确认；只有选定目录不可写时才询问是否使用 sudo，绝不静默提权。安装会记录清单到 `~/.local/share/lumaflow/install-manifest`，可用 `./Studio.sh uninstall` 按清单逐项回滚（`--all` 跳过确认），并清理空目录。
-
 ## Windows 运行与调试
 
 日常使用可直接双击 `apps/studio/src-tauri/target/desktop/debug/lumaflow-studio.exe`，不会弹出命令行窗口。构建和调试使用 `Studio.cmd`，以下命令均在仓库根目录执行。

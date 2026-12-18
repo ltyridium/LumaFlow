@@ -186,9 +186,7 @@ Windows x64 环境需要 **Rust stable MSVC**、Visual Studio C++ 生成工具�
 ./Studio.sh test                # 前端 + Rust 工作区 + 桌面会话测试
 ```
 
-构建后可用 `./Studio.sh install` 交互式安装：选择安装位置（常见位置或手动输入）、是否创建桌面菜单与快捷方式、是否写入 PATH，确认后执行；`./Studio.sh uninstall` 按清单回滚（加 `--all` 跳过确认）。安装器默认用户级、不静默 sudo、改动前备份 shell 配置。
-
-Linux 需要 Rust stable、Node.js LTS 与 Tauri v2 的 WebKitGTK 系统库（自检脚本末尾列出各发行版安装命令）；核心 CLI 与工程求值仅需 Rust。UDP 输出与 Console 串口在 Linux 均可用，串口需 `libudev` 与 `dialout` 组权限。目前 Linux 仅提供本地构建脚本，不产出安装/离线发行包。详见 [Linux 构建说明](apps/studio/README.md#linux-构建)与[安装与卸载](apps/studio/README.md#安装与卸载)。
+Linux 需要 Rust stable、Node.js LTS 与 Tauri v2 的 WebKitGTK 系统库（自检脚本末尾列出各发行版安装命令）；核心 CLI 与工程求值仅需 Rust。UDP 输出与 Console 串口在 Linux 均可用，串口需 `libudev` 与 `dialout` 组权限。目前 Linux 仅提供本地构建脚本，不产出发行安装包。详见 [Linux 构建说明](apps/studio/README.md#linux-构建)。
 
 更多开发说明：[Studio 开发说明](apps/studio/README.md) · [音频分析与本地模型](apps/studio/ANALYSIS.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)。
 

@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # LumaFlow Studio 的 Linux 构建入口，对标 Windows 的 Studio.cmd。
-# 用法: ./Studio.sh [run|build|dev|test|env|install|uninstall|help]
+# 用法: ./Studio.sh [run|build|dev|test|env|help]
 # 脚本只读检测环境；PATH 未配置的工具会从常见安装目录回退查找，
-# 不会修改系统配置，也不会自动安装依赖。
-# install/uninstall 交由 scripts/install.sh 交互式完成，需用户逐项确认。
+# 回退目录会前置到本脚本及其所有子进程的 PATH，不会写入系统配置。
 
 set -u
 
@@ -21,13 +20,24 @@ COMMON_DIRS=(
   /bin
   /opt/homebrew/bin
 )
-resolve_to_path() { # cmd -> 把所在目录前置到 PATH
+# 版本管理器目录：尊重环境变量，未设置时回退到默认位置。
+# 覆盖"shell 未 source nvm.sh/fnm、但 NVM_DIR/FNM_DIR 已导出"的场景。
+VM_DIRS=(
+  "${NVM_DIR:-${HOME:-}/.nvm}/versions/node"
+  "${FNM_DIR:-${HOME:-}/.local/share/fnm}/node-versions"
+)
+
+# 直接在当前 shell 调用：找到后把目录前置到 PATH 并 export，
+# 使 npm / tauri / build-local.mjs 等所有子进程都能继承回退目录。
+# 不能用 $( ...) 或管道包住调用，否则 PATH 改动只留在子 shell。
+resolve_to_path() { # cmd -> 把所在目录前置到 PATH（当前 shell 生效）
   local cmd="$1" d base
   if command -v "$cmd" >/dev/null 2>&1; then return 0; fi
-  for d in "${COMMON_DIRS[@]}"; do
+  for d in "${COMMON_DIRS[@]}" "${VM_DIRS[@]}"; do
     if [ -x "$d/$cmd" ]; then PATH="$d:$PATH"; export PATH; return 0; fi
   done
-  for base in "${HOME:-}/.nvm/versions/node" "${HOME:-}/.local/share/fnm/node-versions"; do
+  # 版本管理器的版本目录是 <base>/*/bin，展开后逐个检查
+  for base in "${VM_DIRS[@]}"; do
     [ -d "$base" ] || continue
     for d in "$base"/*/bin; do
       if [ -x "$d/$cmd" ]; then PATH="$d:$PATH"; export PATH; return 0; fi
@@ -36,9 +46,13 @@ resolve_to_path() { # cmd -> 把所在目录前置到 PATH
   return 1
 }
 
-CARGO="$( (resolve_to_path cargo && command -v cargo) || true )"
-NPM="$(   (resolve_to_path npm   && command -v npm)   || true )"
-NODE="$(  (resolve_to_path node  && command -v node)  || true )"
+# 先解析（在当前 shell 修改 PATH），再记录绝对路径；顺序不可调换。
+resolve_to_path cargo || true
+resolve_to_path npm || true
+resolve_to_path node || true
+CARGO="$(command -v cargo || true)"
+NPM="$(command -v npm || true)"
+NODE="$(command -v node || true)"
 export RUST_BACKTRACE="${RUST_BACKTRACE:-1}"
 
 fail() { echo "Studio 构建失败: $1" >&2; exit 1; }
@@ -48,15 +62,13 @@ need_node()  { [ -n "$NPM" ] && [ -n "$NODE" ] || fail "未找到 Node.js/npm，
 
 help() {
   cat <<'EOF'
-用法: ./Studio.sh [run|build|dev|test|env|install|uninstall|help]
-  env       运行环境自检 (scripts/check-env.sh)
-  run       构建并启动桌面应用 (内嵌前端资源)
-  build     构建桌面调试版到 apps/studio/src-tauri/target/desktop/debug/
-  dev       启动 Tauri + Vite 热更新开发窗口
-  test      前端测试 + Rust 工作区测试 + CLI 播放头往返测试
-  install   交互式安装：选择位置、菜单、快捷方式、PATH（scripts/install.sh）
-  uninstall 按安装清单回滚，逐项确认；追加 --all 可跳过确认
-  help      显示本帮助
+用法: ./Studio.sh [run|build|dev|test|env|help]
+  env     运行环境自检 (scripts/check-env.sh)
+  run     构建并启动桌面应用 (内嵌前端资源)
+  build   构建桌面调试版到 apps/studio/src-tauri/target/desktop/debug/
+  dev     启动 Tauri + Vite 热更新开发窗口
+  test    前端测试 + Rust 工作区测试 + CLI 播放头往返测试
+  help    显示本帮助
 EOF
 }
 
@@ -128,13 +140,5 @@ case "$MODE" in
   build) ensure_deps; build_cli; build_desktop ;;
   dev)  ensure_deps; dev_desktop ;;
   test) ensure_deps; run_tests ;;
-  install)
-    shift
-    exec "$SCRIPTS/install.sh" "$@"
-    ;;
-  uninstall)
-    shift
-    exec "$SCRIPTS/install.sh" uninstall "$@"
-    ;;
   *)    help; echo "未知命令: $MODE" >&2; exit 2 ;;
 esac
