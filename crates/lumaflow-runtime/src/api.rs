@@ -109,7 +109,7 @@ pub fn connect_udp(address: String) -> Result<(), String> {
 
 /// Enumerate on demand without opening a device or taking the playback lock.
 pub fn serial_ports() -> Result<Vec<String>, String> {
-    #[cfg(any(target_os = "windows", target_os = "macos"))]
+    #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
     {
         let mut names = std::collections::BTreeSet::new();
         for port in serialport::available_ports().map_err(|e| e.to_string())? {
@@ -120,7 +120,7 @@ pub fn serial_ports() -> Result<Vec<String>, String> {
         }
         Ok(names.into_iter().collect())
     }
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
     Ok(Vec::new())
 }
 

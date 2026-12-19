@@ -1,0 +1,43 @@
+name: Linux
+
+on:
+  push:
+    branches: [main, v2]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    name: Studio and Console serial (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - name: Install Tauri and serial dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config shellcheck libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libudev-dev libxdo-dev libssl-dev
+      - run: shellcheck -x Studio.sh scripts/check-env.sh scripts/studio-path.sh
+      - name: Test with a non-default Cargo target directory
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
+        run: ./Studio.sh test
+      - run: ./Studio.sh build

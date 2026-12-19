@@ -177,6 +177,8 @@ Windows x64 环境需要 **Rust stable MSVC**、Visual Studio C++ 生成工具�
 
 正式打包使用 PowerShell 7.4 及以上版本。安装前端依赖后，执行 `./scripts/package-windows.ps1 -StudioOnly -WithOffline` 可生成两种安装版和两种便携版。省略 `-WithOffline` 只生成普通版。[构建说明](apps/studio/README.md#正式打包)。
 
+**Linux** 可从源码运行 Studio 和 CLI。按 [Linux 构建说明](apps/studio/README.md#linux-构建) 准备依赖后，在仓库根目录运行 `./Studio.sh env` 检查环境，再用 `./Studio.sh run` 启动。Ubuntu CI 覆盖桌面构建、CLI 会话和 Console 串口回环。Linux 暂不提供安装包。
+
 更多开发说明：[Studio 开发说明](apps/studio/README.md) · [音频分析与本地模型](apps/studio/ANALYSIS.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)。
 
 ## 作者与许可

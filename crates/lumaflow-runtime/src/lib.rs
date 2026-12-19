@@ -59,7 +59,10 @@ pub enum Command {
     },
     Disconnect,
     Off,
-    #[cfg(all(feature = "console", any(target_os = "windows", target_os = "macos")))]
+    #[cfg(all(
+        feature = "console",
+        any(target_os = "windows", target_os = "macos", target_os = "linux")
+    ))]
     Serial {
         port: String,
         baud: u32,
@@ -312,7 +315,10 @@ impl PlaybackSession {
                     .map_err(|e| e.to_string())?;
             }
             Disconnect => self.disconnect(),
-            #[cfg(all(feature = "console", any(target_os = "windows", target_os = "macos")))]
+            #[cfg(all(
+                feature = "console",
+                any(target_os = "windows", target_os = "macos", target_os = "linux")
+            ))]
             Serial { port, baud } => {
                 let device = serialport::new(port, baud)
                     .timeout(Duration::from_millis(50))

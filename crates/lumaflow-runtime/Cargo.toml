@@ -14,7 +14,7 @@ console = ["dep:flutter_rust_bridge", "dep:serialport"]
 # Used by flutter_rust_bridge when expanding the Console API.
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 
-[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))'.dependencies]
 serialport = { version = "4", optional = true }
 
 [dependencies]

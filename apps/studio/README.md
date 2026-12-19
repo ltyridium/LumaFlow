@@ -1,8 +1,33 @@
 # LumaFlow Studio
 
-Windows 桌面编辑器采用 Tauri v2、Vue 3、TypeScript 与 Vite。工程由 Rust Runtime 常驻持有，界面通过 Tauri 控制播放、预览与发包。环境准备见 [根目录 README](../../README.md)。
+桌面编辑器采用 Tauri v2、Vue 3、TypeScript 与 Vite。工程由 Rust Runtime 常驻持有，界面通过 Tauri 控制播放、预览与发包。环境准备见 [根目录 README](../../README.md)。
 
-## 运行与调试
+## Linux 构建
+
+准备 Rust stable 和 Node.js LTS（CI 使用 Node 24）。Ubuntu 24.04 上安装以下开发包。仅构建 CLI 时，准备 Rust 和 C 链接器即可，运行 `cargo build --locked -p lumaflow-cli`。
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+  librsvg2-dev libudev-dev libxdo-dev libssl-dev
+```
+
+从仓库根目录运行。首次构建会执行 `npm ci`，之后前端依赖锁文件变更时请在 `apps/studio` 重新执行。
+
+```bash
+./Studio.sh env     # 只读自检，支持 --json
+./Studio.sh build   # 编译 CLI 和内嵌前端的调试版
+./Studio.sh run     # 编译并启动，省略参数时执行此命令
+./Studio.sh dev     # Tauri + Vite 热更新
+./Studio.sh test    # 工作区、串口回环、前端、桌面和 CLI 会话测试
+```
+
+- 自检也可直接运行 `./scripts/check-env.sh --json`。退出码 0 和 JSON 的 `ok` 只表示 Cargo 和 rustc 可用，桌面依赖请查看 `studio` 项。启动器优先使用当前 PATH，缺少工具时查找 Cargo、nvm 和 fnm 的安装目录，不加载登录脚本。
+- CLI 输出到 `target/debug/lumaflow`，Studio 输出到 `apps/studio/src-tauri/target/desktop/debug/lumaflow-studio`。脚本固定这两个目录，确保桌面会话使用本次构建的 CLI。
+- 使用 USB 串口时，请按设备所属组设置读写权限。Ubuntu 通常使用 `dialout`，调整用户组后需重新登录。测试通过伪终端收发数据，无需连接硬件。Console 串口支持位于 Rust Runtime 的 `console` 功能中，独立控台应用仍未发布。
+- 音频分析需要 PATH 中的 `ffmpeg` 和 `ffprobe`。使用本地 All-In-One 时，将 `LUMAFLOW_ALLIN1_HOME` 指向包含 `env/bin/python` 和 `weights/` 的目录。
+
+## Windows 运行与调试
 
 日常使用可直接双击 `apps/studio/src-tauri/target/desktop/debug/lumaflow-studio.exe`，不会弹出命令行窗口。构建和调试使用 `Studio.cmd`，以下命令均在仓库根目录执行。
 
