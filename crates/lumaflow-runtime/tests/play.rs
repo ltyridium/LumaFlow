@@ -109,6 +109,31 @@ fn transport_and_live(){
     assert_eq!(rt.snapshot().position,0.);
 }
 
+#[cfg(all(feature = "console", target_os = "linux"))]
+#[test]
+fn console_serial_writes_the_preview_frame_to_a_linux_pty() {
+    use serialport::{SerialPort, TTYPort};
+    use std::io::Read;
+
+    let (mut receiver, device) = TTYPort::pair().unwrap();
+    receiver.set_timeout(Duration::from_secs(2)).unwrap();
+    let command = serde_json::from_value(serde_json::json!({
+        "op": "serial", "port": device.name().unwrap(), "baud": 115200
+    }))
+    .unwrap();
+    drop(device); // Let the runtime open the slave by name, just like a USB port.
+
+    let rt = runtime();
+    rt.command(Seek { ms: 64_000. }).unwrap();
+    let expected = rt.snapshot().wire.unwrap().bytes;
+    rt.command(command).unwrap();
+    let mut packet = [0; 134];
+    receiver.read_exact(&mut packet).unwrap();
+    assert_eq!(packet.as_slice(), expected);
+    rt.command(Disconnect).unwrap();
+    assert!(!rt.snapshot().connected);
+}
+
 #[test]
 fn paused_udp_keeps_sending_until_explicit_off(){
     let rt=runtime();

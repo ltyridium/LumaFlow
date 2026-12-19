@@ -177,16 +177,7 @@ Windows x64 环境需要 **Rust stable MSVC**、Visual Studio C++ 生成工具�
 
 正式打包使用 PowerShell 7.4 及以上版本。安装前端依赖后，执行 `./scripts/package-windows.ps1 -StudioOnly -WithOffline` 可生成两种安装版和两种便携版。省略 `-WithOffline` 只生成普通版。[构建说明](apps/studio/README.md#正式打包)。
 
-**Linux（本地构建）**：仓库提供 `Studio.sh` 与 `scripts/check-env.sh`，对标 Windows 脚本。两者在 `PATH` 未配置时自动从 `~/.cargo/bin` 等常见目录回退查找工具链，只读检测、不改动系统。
-
-```bash
-./scripts/check-env.sh          # 环境自检，--json 输出结构化结果
-./Studio.sh build               # 构建 CLI 与桌面调试版
-./Studio.sh run                 # 构建并启动
-./Studio.sh test                # 前端 + Rust 工作区 + 桌面会话测试
-```
-
-Linux 需要 Rust stable、Node.js LTS 与 Tauri v2 的 WebKitGTK 系统库（自检脚本末尾列出各发行版安装命令）；核心 CLI 与工程求值仅需 Rust。UDP 输出与 Console 串口在 Linux 均可用，串口需 `libudev` 与 `dialout` 组权限。目前 Linux 仅提供本地构建脚本，不产出发行安装包。详见 [Linux 构建说明](apps/studio/README.md#linux-构建)。
+**Linux** 可从源码运行 Studio 和 CLI。按 [Linux 构建说明](apps/studio/README.md#linux-构建) 准备依赖后，在仓库根目录运行 `./Studio.sh env` 检查环境，再用 `./Studio.sh run` 启动。Ubuntu CI 覆盖桌面构建、CLI 会话和 Console 串口回环。Linux 暂不提供安装包。
 
 更多开发说明：[Studio 开发说明](apps/studio/README.md) · [音频分析与本地模型](apps/studio/ANALYSIS.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)。
 

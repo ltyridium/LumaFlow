@@ -61,8 +61,3 @@ Thumbs.db
 !.vscode/launch.json
 !.vscode/tasks.json
 .idea/
-
-# AI tools
-/.workbuddy/
-/.codex/
-

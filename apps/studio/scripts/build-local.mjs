@@ -1,4 +1,4 @@
-// Only Studio.cmd uses this cache. CI and release builds still run npm run build.
+// Studio.cmd and Studio.sh share this cache. A fresh checkout always runs the full build.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {

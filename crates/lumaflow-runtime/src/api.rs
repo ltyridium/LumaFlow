@@ -108,7 +108,6 @@ pub fn connect_udp(address: String) -> Result<(), String> {
 }
 
 /// Enumerate on demand without opening a device or taking the playback lock.
-/// On targets without serialport support, report no ports instead of failing.
 pub fn serial_ports() -> Result<Vec<String>, String> {
     #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
     {
@@ -122,9 +121,7 @@ pub fn serial_ports() -> Result<Vec<String>, String> {
         Ok(names.into_iter().collect())
     }
     #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
-    {
-        Ok(Vec::new())
-    }
+    Ok(Vec::new())
 }
 
 #[flutter_rust_bridge::frb(ignore)]
