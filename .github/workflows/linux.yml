@@ -34,7 +34,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config shellcheck libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
-            librsvg2-dev libudev-dev libxdo-dev libssl-dev dpkg-dev desktop-file-utils xvfb xauth xdotool
+            librsvg2-dev libudev-dev libxdo-dev libssl-dev dpkg-dev desktop-file-utils \
+            xvfb xauth xdotool libglib2.0-bin
       - run: shellcheck -x Studio.sh scripts/check-env.sh scripts/studio-path.sh scripts/package-linux.sh scripts/linux/test-installed.sh
       - name: Test with a non-default Cargo target directory
         env:
@@ -54,14 +55,17 @@ jobs:
           grep -F 'refusing to overwrite /usr/bin/lumaflow' "$root/log"
           test "$(readlink "$root/usr/bin/lumaflow")" = missing
       - name: Install, launch and remove the Debian package
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: '1'
         run: |
           cd target/distribution/*/
           sha256sum --strict --check SHA256SUMS-linux-amd64.txt
           sudo apt-get install -y --no-install-recommends ./*.deb
           dpkg-query -L lumaflow-studio | grep -Fx /usr/bin/lumaflow-studio
           changes=$(dpkg --verify lumaflow-studio)
+          echo "$changes"
           test -z "$changes"
-          xvfb-run -a dbus-run-session -- "$GITHUB_WORKSPACE/scripts/linux/test-installed.sh"
+          xvfb-run -a dbus-run-session -- bash -x "$GITHUB_WORKSPACE/scripts/linux/test-installed.sh"
           sudo apt-get purge -y lumaflow-studio
           test ! -e /usr/bin/lumaflow-studio
           test ! -e /usr/bin/lumaflow
