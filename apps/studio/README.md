@@ -27,6 +27,12 @@ sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-app
 - 使用 USB 串口时，请按设备所属组设置读写权限。Ubuntu 通常使用 `dialout`，调整用户组后需重新登录。测试通过伪终端收发数据，无需连接硬件。Console 串口支持位于 Rust Runtime 的 `console` 功能中，独立控台应用仍未发布。
 - 音频分析需要 PATH 中的 `ffmpeg` 和 `ffprobe`。使用本地 All-In-One 时，将 `LUMAFLOW_ALLIN1_HOME` 指向包含 `env/bin/python` 和 `weights/` 的目录。
 
+### 构建 Ubuntu 安装包
+
+在 Ubuntu 24.04 amd64 上准备上述依赖，另装 `dpkg-dev` 和 `desktop-file-utils`。从仓库根目录执行 `./scripts/package-linux.sh`，无需 sudo。脚本使用锁定的依赖构建发布版，自动解析两个程序的动态库依赖，在 `target/distribution/<版本>/` 写入 `.deb` 和 `SHA256SUMS-linux-amd64.txt`。
+
+[安装与卸载](../../README.md#ubuntu-2404-amd64) 由 APT 和 dpkg 管理。若安装位置已有其他来源的同名文件或符号链接，安装会中止并报告路径。请先核实文件归属，备份或移走冲突文件。包不会修改 shell 配置、用户组或个人工程。
+
 ## Windows 运行与调试
 
 日常使用可直接双击 `apps/studio/src-tauri/target/desktop/debug/lumaflow-studio.exe`，不会弹出命令行窗口。构建和调试使用 `Studio.cmd`，以下命令均在仓库根目录执行。

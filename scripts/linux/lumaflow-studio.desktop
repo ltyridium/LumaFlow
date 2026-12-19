@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LumaFlow Studio
+Comment=Edit and preview lighting shows
+Comment[zh_CN]=编排和预览灯光演出
+Exec=lumaflow-studio %f
+Icon=lumaflow-studio
+Terminal=false
+Categories=AudioVideo;AudioVideoEditing;
+MimeType=application/x-lumaflow-project;

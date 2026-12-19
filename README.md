@@ -74,10 +74,10 @@ Studio 与 CLI 共享同一套 Rust 核心引擎（[`lumaflow-core`](crates/luma
 
 | 工具 | 主要功能 | 入口 |
 | --- | --- | --- |
-| **[Studio](apps/studio/README.md)** | 音视频校拍与结构分析、舞台布灯、参数化多轨编排与亮度曲线、硬件色阶预览、实时串口 / UDP 输出与打包导出 | Windows 安装版或便携包中的 `lumaflow-studio.exe` |
-| **[CLI](#命令行与工程格式)** | 工程校验、原子批处理、单帧求值与协议编码、AI 协作及可信脚本控制 | Studio 安装版或便携包中的 `lumaflow.exe` |
+| **[Studio](apps/studio/README.md)** | 音视频校拍与结构分析、舞台布灯、参数化多轨编排与亮度曲线、硬件色阶预览、实时串口 / UDP 输出与打包导出 | Windows 用 `lumaflow-studio.exe`，Ubuntu 用 `lumaflow-studio` |
+| **[CLI](#命令行与工程格式)** | 工程校验、原子批处理、单帧求值与协议编码、AI 协作及可信脚本控制 | Windows 用 `lumaflow.exe`，Ubuntu 用 `lumaflow` |
 
-> **当前发布范围**：本次 Alpha 预览提供 **Windows x64** 的 Studio 安装版与便携包（均含普通版与离线分析版）以及 `lumaflow` CLI；外接输出已支持 **UDP** 与 **桌面串口**。独立现场控台应用仍在开发中，暂未包含在本次预览发布中。
+> 本次 Alpha 预览提供 **Windows x64** 安装版和便携包，以及 [**Ubuntu 24.04 amd64** 安装包](#ubuntu-2404-amd64)。均含 Studio 和 CLI，支持 UDP 与桌面串口输出。独立现场控台应用仍在开发中。
 
 ## 快速上手
 
@@ -95,9 +95,22 @@ Studio 与 CLI 共享同一套 Rust 核心引擎（[`lumaflow-core`](crates/luma
 
 普通版的音频分析需要将 FFmpeg 和 FFprobe 加入 PATH。只需估计 BPM、首拍和段落时，基础分析就够用。想进一步识别主歌、副歌，可打开「文件 → 配置 All-In-One…」，选择「一键下载并部署」或「导入已有环境…」。[查看环境要求和导入步骤](apps/studio/ANALYSIS.md#本机-harmonix-曲式识别)。工程和演出包仅保存已应用的分析结果，不带模型环境。
 
+### Ubuntu 24.04 amd64
+
+从 [Releases](https://github.com/ltyridium/LumaFlow/releases) 下载同一版本的 `-linux-amd64.deb` 和 `SHA256SUMS-linux-amd64.txt`，在下载目录校验后用 APT 安装。
+
+```bash
+sha256sum --check SHA256SUMS-linux-amd64.txt &&
+  sudo apt install ./LumaFlow-Studio-2.0.0-alpha.1-linux-amd64.deb
+```
+
+在应用菜单打开 **LumaFlow Studio**，或在图形会话里运行 `lumaflow-studio`。终端执行 `lumaflow --version` 可检查 CLI。示例位于 `/usr/share/lumaflow-studio/examples/`，编辑前请复制到自己的目录。音频分析需另装 `ffmpeg`，包内不含离线识别模型。串口权限和其他发行版的源码构建见 [Linux 构建说明](apps/studio/README.md#linux-构建)。
+
+用 `dpkg -L lumaflow-studio` 查看安装清单。卸载执行 `sudo apt remove lumaflow-studio`，保留个人工程和偏好设置。
+
 ### 试用示例工程
 
-1. **启动 Studio**：在 [Releases](https://github.com/ltyridium/LumaFlow/releases) 下载带有 `v2` 标签的 Windows 附件并运行 `lumaflow-studio.exe`，或按下方[从源码运行](#从源码运行)。
+1. **启动 Studio**。在 Windows 运行 `lumaflow-studio.exe`，在 Ubuntu 运行 `lumaflow-studio`，也可以[从源码运行](#从源码运行)。
 2. **打开《流光协奏》示例**：选择「文件 → 打开工程」，载入 [`examples/2025-liuguang-official-replay.luma`](examples/2025-liuguang-official-replay.luma)。在曲目列表切换至 **`流光`** 后按空格即可预览灯效；本地存有官方回放（`BV1B4n4zGEuv`）时，通过「文件 → 导入音视频」关联原片即可同步画面观看。
 3. **体验双时间基准**：打开默认示例 [`examples/demo_multisong.luma`](examples/demo_multisong.luma)，按 `Ctrl+Shift+S` 另存副本后修改第一首歌的 BPM。按拍编排的副歌会随新拍速自动缩放，按媒体毫秒定位的串场暖光则保持原位置不变（`Ctrl+Z` 撤销）。
 
@@ -177,7 +190,7 @@ Windows x64 环境需要 **Rust stable MSVC**、Visual Studio C++ 生成工具�
 
 正式打包使用 PowerShell 7.4 及以上版本。安装前端依赖后，执行 `./scripts/package-windows.ps1 -StudioOnly -WithOffline` 可生成两种安装版和两种便携版。省略 `-WithOffline` 只生成普通版。[构建说明](apps/studio/README.md#正式打包)。
 
-**Linux** 可从源码运行 Studio 和 CLI。按 [Linux 构建说明](apps/studio/README.md#linux-构建) 准备依赖后，在仓库根目录运行 `./Studio.sh env` 检查环境，再用 `./Studio.sh run` 启动。Ubuntu CI 覆盖桌面构建、CLI 会话和 Console 串口回环。Linux 暂不提供安装包。
+**Linux** 按 [Linux 构建说明](apps/studio/README.md#linux-构建) 准备依赖后，在仓库根目录运行 `./Studio.sh env` 检查环境，再用 `./Studio.sh run` 启动。Ubuntu CI 覆盖桌面构建、CLI 会话、Console 串口回环和安装包测试。
 
 更多开发说明：[Studio 开发说明](apps/studio/README.md) · [音频分析与本地模型](apps/studio/ANALYSIS.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)。
 
