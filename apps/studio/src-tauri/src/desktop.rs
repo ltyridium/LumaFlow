@@ -36,7 +36,7 @@ pub fn open_about_link(target: &str) -> Result<()> {
     Ok(())
 }
 
-// Windows launches the registered editor with the project path as its first argument.
+// Windows file associations and the Linux desktop entry pass the project as the first argument.
 #[tauri::command]
 pub fn startup_project() -> Option<PathBuf> {
     let path = PathBuf::from(env::args_os().nth(1)?);

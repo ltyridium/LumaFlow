@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run as a desktop user in a disposable X session, after apt has installed the deb.
+set -euo pipefail
+home=$(mktemp -d)
+pid=
+cleanup() {
+  if [[ -n ${pid:-} ]]; then
+    kill "$pid" 2>/dev/null || true
+    wait "$pid" || true
+  fi
+  rm -rf -- "$home"
+}
+trap cleanup EXIT
+export HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache"
+demo=/usr/share/doc/lumaflow-studio/examples/demo_multisong.luma
+desktop-file-validate /usr/share/applications/lumaflow-studio.desktop
+[[ $(xdg-mime query filetype "$demo") == application/x-lumaflow-project ]]
+lumaflow eval "$demo" --time-ms 64000
+
+# A project-specific window title proves the embedded frontend actually loaded.
+project="$home/package test.luma"
+lumaflow init "$project" --name 'Package check' --ch0
+lumaflow-studio "$project" &
+pid=$!
+timeout 45 xdotool search --sync --onlyvisible --name 'LumaFlow Studio .*Package check' getwindowname

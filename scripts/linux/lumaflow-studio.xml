@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-lumaflow-project">
+    <comment>LumaFlow Studio project</comment>
+    <comment xml:lang="zh_CN">LumaFlow Studio 工程</comment>
+    <icon name="lumaflow-studio"/>
+    <glob pattern="*.luma"/>
+  </mime-type>
+</mime-info>
