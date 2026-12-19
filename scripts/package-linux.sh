@@ -27,19 +27,20 @@ mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 pkg="$work/package"
-doc="$pkg/usr/share/doc/lumaflow-studio"
+data="$pkg/usr/share/lumaflow-studio"
 install -Dm755 -t "$pkg/usr/bin" "$bin/lumaflow" "$bin/lumaflow-studio"
 install -Dm644 scripts/linux/lumaflow-studio.desktop -t "$pkg/usr/share/applications"
 install -Dm644 scripts/linux/lumaflow-studio.xml -t "$pkg/usr/share/mime/packages"
 for size in 32x32 128x128; do
   install -Dm644 "apps/studio/src-tauri/icons/$size.png" "$pkg/usr/share/icons/hicolor/$size/apps/lumaflow-studio.png"
 done
-install -Dm644 LICENSE "$doc/copyright"
-install -Dm644 THIRD_PARTY_NOTICES.md -t "$doc"
-install -Dm644 LICENSES/LumaFlow-v1-GPL-3.0.txt -t "$doc/LICENSES"
-install -Dm644 examples/{demo_multisong,2025-liuguang-official-replay}.luma -t "$doc/examples"
-install -Dm644 skills/lumaflow/{README,SKILL}.md -t "$doc/skills/lumaflow"
-install -Dm644 skills/lumaflow/references/cli-and-schema.md -t "$doc/skills/lumaflow/references"
+# Minimal Ubuntu images can omit /usr/share/doc except for copyright files.
+install -Dm644 LICENSE "$pkg/usr/share/doc/lumaflow-studio/copyright"
+install -Dm644 THIRD_PARTY_NOTICES.md -t "$data"
+install -Dm644 LICENSES/LumaFlow-v1-GPL-3.0.txt -t "$data/LICENSES"
+install -Dm644 examples/{demo_multisong,2025-liuguang-official-replay}.luma -t "$data/examples"
+install -Dm644 skills/lumaflow/{README,SKILL}.md -t "$data/skills/lumaflow"
+install -Dm644 skills/lumaflow/references/cli-and-schema.md -t "$data/skills/lumaflow/references"
 
 # Resolve both binaries' actual runtime libraries against the build distribution.
 cd "$work"

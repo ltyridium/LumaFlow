@@ -104,7 +104,7 @@ sha256sum --check SHA256SUMS-linux-amd64.txt &&
   sudo apt install ./LumaFlow-Studio-2.0.0-alpha.1-linux-amd64.deb
 ```
 
-在应用菜单打开 **LumaFlow Studio**，或在图形会话里运行 `lumaflow-studio`。终端执行 `lumaflow --version` 可检查 CLI。示例位于 `/usr/share/doc/lumaflow-studio/examples/`，编辑前请复制到自己的目录。音频分析需另装 `ffmpeg`，包内不含离线识别模型。串口权限和其他发行版的源码构建见 [Linux 构建说明](apps/studio/README.md#linux-构建)。
+在应用菜单打开 **LumaFlow Studio**，或在图形会话里运行 `lumaflow-studio`。终端执行 `lumaflow --version` 可检查 CLI。示例位于 `/usr/share/lumaflow-studio/examples/`，编辑前请复制到自己的目录。音频分析需另装 `ffmpeg`，包内不含离线识别模型。串口权限和其他发行版的源码构建见 [Linux 构建说明](apps/studio/README.md#linux-构建)。
 
 用 `dpkg -L lumaflow-studio` 查看安装清单。卸载执行 `sudo apt remove lumaflow-studio`，保留个人工程和偏好设置。
 

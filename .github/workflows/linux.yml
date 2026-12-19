@@ -60,7 +60,10 @@ jobs:
         run: |
           cd target/distribution/*/
           sha256sum --strict --check SHA256SUMS-linux-amd64.txt
-          sudo apt-get install -y --no-install-recommends ./*.deb
+          # Exercise Ubuntu Base's documentation filter for this package.
+          sudo apt-get install -y --no-install-recommends \
+            -o 'Dpkg::Options::=--path-exclude=/usr/share/doc/lumaflow-studio/*' \
+            -o 'Dpkg::Options::=--path-include=/usr/share/doc/lumaflow-studio/copyright' ./*.deb
           dpkg-query -L lumaflow-studio | grep -Fx /usr/bin/lumaflow-studio
           changes=$(dpkg --verify lumaflow-studio)
           echo "$changes"
@@ -70,6 +73,7 @@ jobs:
           test ! -e /usr/bin/lumaflow-studio
           test ! -e /usr/bin/lumaflow
           test ! -e /usr/share/applications/lumaflow-studio.desktop
+          test ! -e /usr/share/lumaflow-studio
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-amd64

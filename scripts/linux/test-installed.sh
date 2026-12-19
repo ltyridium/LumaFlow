@@ -12,7 +12,8 @@ cleanup() {
 }
 trap cleanup EXIT
 export HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache"
-demo=/usr/share/doc/lumaflow-studio/examples/demo_multisong.luma
+demo=/usr/share/lumaflow-studio/examples/demo_multisong.luma
+test -s /usr/share/lumaflow-studio/skills/lumaflow/SKILL.md
 desktop-file-validate /usr/share/applications/lumaflow-studio.desktop
 # With no desktop session xdg-mime can fall back to file(1) and report JSON.
 gio info -a standard::content-type "$demo" | grep -F 'standard::content-type: application/x-lumaflow-project'
